@@ -1,0 +1,84 @@
+{
+  "profile": {
+    "name": "Titas Garai",
+    "headline": "Student building AI-powered web apps and interactive data experiences",
+    "location": "Burdwan",
+    "summary": "I build practical software projects across AI, full-stack development, and interactive data visualization.",
+    "image": "https://avatars.githubusercontent.com/u/204531656",
+    "copyStatus": "draft"
+  },
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/titasgarai"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/titas-garai2004/"
+    }
+  ],
+  "skills": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "React",
+    "Next.js",
+    "Vite",
+    "Tailwind CSS",
+    "FastAPI",
+    "Generative AI",
+    "Retrieval-Augmented Generation",
+    "Model Context Protocol",
+    "Agent-to-Agent Protocol",
+    "Leaflet",
+    "Chart.js"
+  ],
+  "projects": [
+    {
+      "name": "AI Scam Shield",
+      "description": "A full-stack scam message and link analyzer that combines deterministic risk checks with explainable AI guidance.",
+      "url": "https://github.com/titasgarai/scam-shield",
+      "demoUrl": "https://scam-shield-two-swart.vercel.app",
+      "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Gemini", "Vitest"],
+      "featured": true
+    },
+    {
+      "name": "VayuGuide",
+      "description": "An air-quality assistant that turns Indian station telemetry into household-specific routines and recommendations.",
+      "url": "https://github.com/titasgarai/vayuguide",
+      "demoUrl": "https://vayuguide.vercel.app",
+      "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Gemini", "Zod"],
+      "featured": true
+    },
+    {
+      "name": "West Bengal River Atlas",
+      "description": "An interactive map for exploring West Bengal rivers, districts, infrastructure, and hydrological telemetry.",
+      "url": "https://github.com/titasgarai/wb-river-atlas",
+      "demoUrl": "https://titasgarai.github.io/wb-river-atlas/",
+      "technologies": ["JavaScript", "Leaflet", "Chart.js"],
+      "featured": true
+    },
+    {
+      "name": "Once Upon Agentic AI",
+      "description": "A multi-agent fantasy game master that combines specialized agents, MCP tools, and A2A communication.",
+      "url": "https://github.com/titasgarai/once-upon-agentic-ai",
+      "demoUrl": "https://once-upon-agentic-ai.onrender.com",
+      "technologies": ["Python", "FastAPI", "Strands Agents", "MCP", "A2A"],
+      "featured": true
+    },
+    {
+      "name": "EventPilot AI",
+      "description": "An AI event-planning assistant for budgets, schedules, vendor planning, and event-day coordination.",
+      "url": "https://github.com/titasgarai/EventPilot-AI",
+      "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Gemini"],
+      "featured": true
+    },
+    {
+      "name": "GDG MUJ RAG Workshop",
+      "description": "A workshop project demonstrating multi-PDF ingestion, hybrid retrieval, OCR fallback, and cited answers.",
+      "url": "https://github.com/titasgarai/GDGMUJ_RAG_Workshop",
+      "technologies": ["Python", "RAG", "BM25", "Embeddings", "OCR"],
+      "featured": false
+    }
+  ]
+}
