@@ -3,11 +3,21 @@ const grid = document.querySelector("#project-grid");
 const emptyState = document.querySelector("#empty-state");
 const filterButtons = [...document.querySelectorAll(".filter")];
 
-const categoryFor = (project) => {
-  const tech = project.technologies.map((value) => value.toLowerCase());
-  if (tech.some((value) => /ai|gemini|rag|agent|mcp|a2a|embedding|ocr/.test(value))) return "ai";
-  if (tech.some((value) => /leaflet|chart|map|data/.test(value))) return "data";
-  return "web";
+const skillLabels = {
+  programmingLanguages: "Programming languages",
+  frontendAndVisualization: "Frontend & visualization",
+  backendAndDatabases: "Backend & databases",
+  aiAndData: "AI & data",
+  toolsAndDeployment: "Tools & deployment",
+};
+
+const socialLabels = {
+  github: "GitHub",
+  linkedin: "LinkedIn",
+  leetcode: "LeetCode",
+  geeksforgeeks: "GeeksforGeeks",
+  hackerrank: "HackerRank",
+  unstop: "Unstop",
 };
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
@@ -23,45 +33,153 @@ const safeUrl = (value) => {
   }
 };
 
-function renderProjects(projects, category = "all") {
-  const visible = projects.filter((project) => category === "all" || categoryFor(project) === category);
+function projectCategory(project) {
+  const category = project.category.toLowerCase();
+  if (/\bai\b|agent|rag|retrieval/.test(category)) return "ai";
+  if (/geo|data|map|3d/.test(category)) return "data";
+  return "web";
+}
+
+function renderProjects(projects, selected = "all") {
+  const visible = projects.filter((project) => selected === "all" || projectCategory(project) === selected);
   grid.innerHTML = visible.map((project, index) => {
-    const repoUrl = safeUrl(project.url);
-    const demoUrl = safeUrl(project.demoUrl);
+    const sourceUrl = safeUrl(project.githubUrl);
+    const liveUrl = safeUrl(project.liveUrl);
     const links = [
-      repoUrl ? `<a href="${escapeHtml(repoUrl)}" target="_blank" rel="noreferrer">SOURCE ↗</a>` : "",
-      demoUrl ? `<a href="${escapeHtml(demoUrl)}" target="_blank" rel="noreferrer">LIVE ↗</a>` : "",
+      sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">SOURCE <span aria-hidden="true">↗</span></a>` : "",
+      liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer">LIVE <span aria-hidden="true">↗</span></a>` : "",
     ].filter(Boolean).join("");
-    const technologies = project.technologies.map((technology) =>
-      `<span class="project-card__tag">${escapeHtml(technology)}</span>`).join("");
-    return `<article class="project-card" style="animation-delay:${index * 65}ms">
-      <div class="project-card__top"><span class="project-card__index">PROJECT / ${String(index + 1).padStart(2, "0")}</span><span>${categoryFor(project).toUpperCase()}</span></div>
-      <h3 class="project-card__title">${escapeHtml(project.name)}</h3>
-      <p class="project-card__description">${escapeHtml(project.description)}</p>
-      <div class="project-card__bottom"><div class="project-card__tags">${technologies}</div><div class="project-card__links">${links}</div></div>
+    const highlights = project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("");
+    const technologies = project.techStack.map((technology) =>
+      `<span class="project-tag">${escapeHtml(technology)}</span>`).join("");
+    return `<article class="project-card" style="--card-index:${index}">
+      <div class="project-card__top">
+        <span class="project-index">PROJECT ${String(index + 1).padStart(2, "0")}</span>
+        <span class="project-status">${escapeHtml(project.status)}</span>
+      </div>
+      <p class="project-event">${escapeHtml(project.event)}</p>
+      <h3>${escapeHtml(project.title)}</h3>
+      <p class="project-summary">${escapeHtml(project.summary)}</p>
+      <ul class="project-highlights">${highlights}</ul>
+      <div class="project-card__bottom">
+        <div class="project-tags">${technologies}</div>
+        ${links ? `<div class="project-links">${links}</div>` : ""}
+      </div>
     </article>`;
   }).join("");
   emptyState.hidden = visible.length > 0;
-  document.querySelector("#project-count").textContent = `PROJECT INDEX / ${String(visible.length).padStart(2, "0")}`;
+  document.querySelector("#project-count").textContent = `${String(visible.length).padStart(2, "0")} BUILDS`;
   document.querySelectorAll(".filter span").forEach((counter) => {
     const filter = counter.parentElement.dataset.filter;
-    const count = filter === "all" ? projects.length : projects.filter((project) => categoryFor(project) === filter).length;
+    const count = filter === "all" ? projects.length : projects.filter((project) => projectCategory(project) === filter).length;
     counter.textContent = String(count).padStart(2, "0");
   });
+  setupReveal();
 }
 
-function bindProfile(profile) {
-  document.querySelectorAll("[data-profile]").forEach((element) => {
-    const key = element.dataset.profile;
-    if (profile[key]) element.textContent = key === "location" ? String(profile[key]).toUpperCase() : profile[key];
-  });
-  document.querySelector("#skill-list").innerHTML = profile.skills
-    .map((skill) => `<span class="skill-chip">${escapeHtml(skill)}</span>`).join("");
-  document.querySelector("#social-links").innerHTML = profile.socials.map((social) => {
-    const url = safeUrl(social.url);
-    if (!url) return "";
-    return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer"><span>${escapeHtml(social.label)}</span><span aria-hidden="true">↗</span></a>`;
+function renderHighlights(highlights) {
+  document.querySelector("#hero-highlights").innerHTML = highlights.map((item, index) =>
+    `<div class="highlight"><span class="highlight__number">0${index + 1}</span><div><span class="highlight__label">${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div></div>`,
+  ).join("");
+}
+
+function renderFocusAreas(areas) {
+  document.querySelector("#focus-areas").innerHTML = areas.map((area, index) =>
+    `<div class="focus-item"><span>0${index + 1}</span><p>${escapeHtml(area)}</p><i aria-hidden="true">↗</i></div>`,
+  ).join("");
+}
+
+function renderSkills(skills) {
+  document.querySelector("#skill-groups").innerHTML = Object.entries(skills).map(([key, values], index) =>
+    `<section class="skill-group">
+      <h3><span>0${index + 1}</span>${escapeHtml(skillLabels[key] || key)}</h3>
+      <div class="skill-chips">${values.map((skill) => `<span>${escapeHtml(skill)}</span>`).join("")}</div>
+    </section>`,
+  ).join("");
+}
+
+function renderEducation(items) {
+  document.querySelector("#education-list").innerHTML = items.map((item) =>
+    `<article class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <p class="timeline-status">${escapeHtml(item.status)}</p>
+      <h4>${escapeHtml(item.degree)}</h4>
+      <p class="timeline-org">${escapeHtml(item.institution)}</p>
+      ${item.coursework.length ? `<details class="coursework"><summary>COURSEWORK <span aria-hidden="true">＋</span></summary><ul>${item.coursework.map((course) => `<li>${escapeHtml(course)}</li>`).join("")}</ul></details>` : ""}
+    </article>`,
+  ).join("");
+}
+
+function renderExperience(items) {
+  document.querySelector("#experience-list").innerHTML = items.map((item) =>
+    `<article class="timeline-item">
+      <span class="timeline-dot" aria-hidden="true"></span>
+      <p class="timeline-status">${escapeHtml(item.duration)} · ${escapeHtml(item.location)}</p>
+      <h4>${escapeHtml(item.role)}</h4>
+      <p class="timeline-org">${escapeHtml(item.organization)}</p>
+      <p class="timeline-summary">${escapeHtml(item.summary)}</p>
+      <ul class="timeline-highlights">${item.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("")}</ul>
+    </article>`,
+  ).join("");
+}
+
+function renderRecognition(achievements, certifications) {
+  document.querySelector("#achievement-list").innerHTML = achievements.map((item) =>
+    `<article class="recognition-item">
+      <span class="recognition-year">${escapeHtml(item.year)}</span>
+      <div><h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.role)}</p></div>
+    </article>`,
+  ).join("");
+  document.querySelector("#certification-list").innerHTML = certifications.map((item) =>
+    `<article class="recognition-item">
+      <span class="recognition-year">${escapeHtml(item.year || "PROGRAM")}</span>
+      <div><h4>${escapeHtml(item.title)}</h4><p>${[item.issuer, item.details].filter(Boolean).map(escapeHtml).join(" · ")}</p></div>
+    </article>`,
+  ).join("");
+}
+
+function renderCompetitiveProgramming(data) {
+  document.querySelector("#coding-languages").innerHTML = data.primaryLanguages
+    .map((language) => `<span>${escapeHtml(language)}</span>`).join("");
+  document.querySelector("#coding-platforms").innerHTML = data.platforms
+    .map((platform) => `<span>${escapeHtml(platform)}</span>`).join("");
+  document.querySelector("#coding-milestones").innerHTML = data.milestones
+    .map((milestone) => `<p><span aria-hidden="true">↗</span>${escapeHtml(milestone)}</p>`).join("");
+}
+
+function renderSocials(socials, footer) {
+  const links = Object.entries(socials).filter(([, value]) => safeUrl(value));
+  document.querySelector("#social-links").innerHTML = links.map(([key, value]) => {
+    const url = safeUrl(value);
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer"><span>${escapeHtml(socialLabels[key] || key)}</span><span aria-hidden="true">↗</span></a>`;
   }).join("");
+  if (footer?.copyright) document.querySelector("#copyright").textContent = footer.copyright;
+}
+
+function bindPortfolio(data) {
+  const { profile, hero, about } = data;
+  document.querySelectorAll("[data-profile]").forEach((element) => {
+    const value = profile[element.dataset.profile];
+    if (value) element.textContent = value;
+  });
+  document.querySelector("#hero-greeting").textContent = hero.greeting;
+  document.querySelector("#hero-tagline").textContent = hero.tagline;
+  document.querySelector("#hero-subtagline").textContent = hero.subtagline;
+  document.querySelector("#profile-avatar").src = profile.avatarUrl;
+  document.querySelector("#about-summary").textContent = about.summary;
+  document.querySelector("#spoken-languages").textContent = about.languagesSpoken.join(" · ");
+
+  document.title = data.meta.siteTitle;
+  document.querySelector('meta[name="description"]').content = data.meta.siteDescription;
+  renderHighlights(hero.highlights);
+  renderFocusAreas(about.focusAreas);
+  renderProjects(data.projects);
+  renderSkills(data.skills);
+  renderEducation(data.education);
+  renderExperience(data.experience);
+  renderRecognition(data.hackathonsAndAchievements, data.certifications);
+  renderCompetitiveProgramming(data.competitiveProgramming);
+  renderSocials(profile.socials, data.footer);
 }
 
 function setupNavigation() {
@@ -80,14 +198,14 @@ function setupNavigation() {
 
 function setupParticles() {
   const canvas = document.querySelector("#particle-field");
+  if (!canvas) return;
   const context = canvas.getContext("2d");
-  const countLabel = document.querySelector("#particle-count");
+  if (!context) return;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let particles = [];
   let width = 0;
   let height = 0;
   let frame = 0;
-  let pointer = { x: -1000, y: -1000 };
 
   function resize() {
     const bounds = canvas.getBoundingClientRect();
@@ -97,33 +215,25 @@ function setupParticles() {
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = Math.max(100, Math.min(230, Math.round(width * height / 1050)));
+    const count = Math.max(70, Math.min(150, Math.round(width * height / 1800)));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      length: Math.random() > .83 ? 5 : 2,
-      opacity: .12 + Math.random() * .72,
+      opacity: .18 + Math.random() * .52,
       phase: Math.random() * Math.PI * 2,
-      speed: .12 + Math.random() * .35,
+      size: Math.random() > .84 ? 3 : 1.5,
     }));
-    countLabel.textContent = String(count).padStart(3, "0");
     draw();
   }
 
   function draw() {
     context.clearRect(0, 0, width, height);
-    const time = frame * .012;
+    const time = frame * .008;
     for (const point of particles) {
-      const drift = reducedMotion ? 0 : Math.sin(time + point.phase) * 4;
-      const dx = point.x - pointer.x;
-      const dy = point.y - pointer.y;
-      const distance = Math.hypot(dx, dy);
-      const nudge = distance < 75 ? (75 - distance) / 75 * 8 : 0;
-      const x = point.x + drift + (distance ? dx / distance * nudge : 0);
-      const y = point.y + (reducedMotion ? 0 : Math.cos(time * point.speed + point.phase) * 3) + (distance ? dy / distance * nudge : 0);
+      const drift = reducedMotion ? 0 : Math.sin(time + point.phase) * 3;
       context.globalAlpha = point.opacity;
-      context.fillStyle = point.opacity > .69 ? "#ffffff" : point.opacity > .4 ? "#bababa" : "#858484";
-      context.fillRect(x, y, point.length, point.length === 2 ? 2 : 1);
+      context.fillStyle = point.opacity > .52 ? "#a9664a" : "#7b8068";
+      context.fillRect(point.x + drift, point.y + (reducedMotion ? 0 : Math.cos(time + point.phase) * 2), point.size, point.size);
     }
     context.globalAlpha = 1;
     if (!reducedMotion) {
@@ -132,17 +242,12 @@ function setupParticles() {
     }
   }
 
-  canvas.addEventListener("pointermove", (event) => {
-    const bounds = canvas.getBoundingClientRect();
-    pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-  });
-  canvas.addEventListener("pointerleave", () => { pointer = { x: -1000, y: -1000 }; });
   window.addEventListener("resize", resize);
   resize();
 }
 
 function setupReveal() {
-  const targets = document.querySelectorAll(".work-heading, .filters, .project-card, .manifesto__intro, .manifesto-row, .toolkit__layout, .contact__body");
+  const targets = document.querySelectorAll(".focus-item, .project-card, .skill-group, .timeline-item, .recognition-item, .coding-panel");
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     targets.forEach((element) => element.classList.add("is-visible"));
     return;
@@ -171,29 +276,31 @@ function setupClock() {
   window.setInterval(update, 60_000);
 }
 
+function setupFilters(projects) {
+  filterButtons.forEach((button) => button.addEventListener("click", () => {
+    filterButtons.forEach((filter) => {
+      const active = filter === button;
+      filter.classList.toggle("is-active", active);
+      filter.setAttribute("aria-pressed", String(active));
+    });
+    renderProjects(projects, button.dataset.filter);
+  }));
+}
+
 async function init() {
   setupNavigation();
   setupParticles();
   setupClock();
-  document.querySelector("#year").textContent = String(new Date().getFullYear());
   try {
     const response = await fetch(profilePath);
     if (!response.ok) throw new Error(`Portfolio data request failed: ${response.status}`);
-    const portfolio = await response.json();
-    if (!portfolio.profile || !Array.isArray(portfolio.projects) || !Array.isArray(portfolio.skills) || !Array.isArray(portfolio.socials)) {
+    const data = await response.json();
+    const required = ["meta", "profile", "hero", "about", "skills", "projects", "education", "experience", "certifications", "hackathonsAndAchievements", "competitiveProgramming"];
+    if (required.some((key) => data[key] == null) || !Array.isArray(data.projects)) {
       throw new Error("Portfolio data has an invalid shape");
     }
-    bindProfile({ ...portfolio.profile, skills: portfolio.skills, socials: portfolio.socials });
-    renderProjects(portfolio.projects);
-    filterButtons.forEach((button) => button.addEventListener("click", () => {
-      filterButtons.forEach((filter) => {
-        const active = filter === button;
-        filter.classList.toggle("is-active", active);
-        filter.setAttribute("aria-pressed", String(active));
-      });
-      renderProjects(portfolio.projects, button.dataset.filter);
-      setupReveal();
-    }));
+    bindPortfolio(data);
+    setupFilters(data.projects);
     setupReveal();
   } catch (error) {
     console.error(error);

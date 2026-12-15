@@ -3,35 +3,36 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#000000">
-    <meta name="description" content="Titas Garai builds AI-powered web apps and interactive data experiences.">
-    <title>Titas Garai — Developer &amp; Builder</title>
+    <meta name="theme-color" content="#f5f1e8">
+    <meta name="description" content="Titas Garai is a BCA and IIT Madras Data Science student building full-stack web apps, AI agents, and interactive data tools.">
+    <title>Titas Garai | Software, AI &amp; Data Science Portfolio</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
     <script src="./main.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="announcement">
-      <span class="announcement__pulse" aria-hidden="true"></span>
-      <span>PORTFOLIO / DATASET 001 — A WORK IN PROGRESS</span>
-      <a href="#about">ABOUT THIS SITE <span aria-hidden="true">↘</span></a>
+    <div class="top-note">
+      <span class="top-note__mark" aria-hidden="true">✳</span>
+      <span>SOFTWARE · AI · DATA SCIENCE</span>
+      <span class="top-note__location" data-profile="location">WEST BENGAL, INDIA</span>
     </div>
 
     <header class="site-header">
       <nav class="nav shell" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="Titas Garai home">
-          <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <span data-profile="name">TG</span>
+          <span class="brand__mark" aria-hidden="true">tg.</span>
+          <span data-profile="name">Titas Garai</span>
         </a>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
           <span class="sr-only">Toggle navigation</span><span></span><span></span>
         </button>
         <div class="nav__links" id="nav-links">
-          <a href="#work">SELECTED WORK</a>
           <a href="#about">ABOUT</a>
-          <a href="#stack">TOOLKIT</a>
-          <a class="nav__contact" href="#contact">SAY HELLO <span aria-hidden="true">↗</span></a>
+          <a href="#projects">PROJECTS</a>
+          <a href="#journey">JOURNEY</a>
+          <a href="#skills">SKILLS</a>
+          <a class="nav__contact" href="#contact">LET'S CONNECT <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
@@ -39,103 +40,150 @@
     <main id="main">
       <section class="hero shell" id="home" aria-labelledby="hero-title">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="status-dot"></span> <span data-profile="location">BURDWAN, INDIA</span> <span class="eyebrow__separator">/</span> BUILDING & LEARNING</p>
-          <h1 id="hero-title">I make useful things with <span>code, data,</span> and AI.</h1>
-          <p class="hero__intro" data-profile="summary">Building practical software across AI, full-stack development, and interactive data visualization.</p>
+          <p class="eyebrow"><span class="status-dot"></span><span data-profile="availability">OPEN TO INTERNSHIPS</span></p>
+          <p class="hero__hello" id="hero-greeting">Hi, I'm Titas.</p>
+          <h1 id="hero-title">I build things for a <em>more curious</em> world.</h1>
+          <p class="hero__tagline" id="hero-tagline">Full-stack products, AI agents, and interactive data experiences.</p>
+          <p class="hero__intro" id="hero-subtagline">I'm studying Computer Applications at Manipal University Jaipur and Data Science through IIT Madras, while learning by shipping real projects.</p>
           <div class="hero__actions">
-            <a class="button button--lime" href="#work">EXPLORE SELECTED WORK <span aria-hidden="true">↓</span></a>
-            <a class="text-link" href="#about">A LITTLE ABOUT ME <span aria-hidden="true">↗</span></a>
+            <a class="button button--primary" href="#projects">EXPLORE MY PROJECTS <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="#about">GET TO KNOW ME <span aria-hidden="true">↘</span></a>
           </div>
           <div class="hero__meta">
-            <span>INDEPENDENTLY CURIOUS <span aria-hidden="true">✳</span></span>
+            <span>BASED IN <span data-profile="location">WEST BENGAL, INDIA</span></span>
             <span id="local-time">LOCAL TIME — --:--</span>
           </div>
         </div>
-        <div class="hero__visual" aria-hidden="true">
-          <div class="visual__topline"><span>LIVE FIELD / 001</span><span>n = <span id="particle-count">000</span></span></div>
-          <canvas id="particle-field"></canvas>
-          <div class="visual__crosshair visual__crosshair--one"></div>
-          <div class="visual__crosshair visual__crosshair--two"></div>
-          <div class="visual__caption"><span>FIG. 01</span><span>IDEAS IN MOTION</span></div>
+        <div class="hero__portrait">
+          <div class="portrait-frame">
+            <img id="profile-avatar" src="https://github.com/titasgarai.png" alt="Portrait of Titas Garai">
+            <div class="portrait-stamp"><span>CURIOUS BY NATURE</span><span>BUILDING BY PRACTICE</span></div>
+          </div>
+          <div class="portrait-caption"><span>HELLO FROM WEST BENGAL</span><span aria-hidden="true">✳</span></div>
         </div>
-        <a class="scroll-cue" href="#work" aria-label="Scroll to selected work"><span></span> SCROLL TO EXPLORE</a>
+        <div class="hero__highlights" id="hero-highlights" aria-label="Profile highlights"></div>
+        <a class="scroll-cue" href="#about"><span aria-hidden="true">↓</span> A LITTLE MORE ABOUT ME</a>
       </section>
 
-      <section class="work-section section-pad" id="work" aria-labelledby="work-title">
+      <section class="about-section section-pad" id="about" aria-labelledby="about-title">
         <div class="shell">
-          <div class="section-topline"><span>01 — SELECTED WORK</span><span id="project-count">PROJECT INDEX / 00</span></div>
-          <div class="work-heading">
-            <div>
-              <p class="eyebrow">MADE WITH INTENT</p>
-              <h2 id="work-title">Small ideas.<br><span>Useful outcomes.</span></h2>
+          <div class="section-kicker"><span>01</span><span>ABOUT ME</span><i></i><span>THE PERSON BEHIND THE PROJECTS</span></div>
+          <div class="about-grid">
+            <div class="about-heading">
+              <p class="eyebrow">STUDENT · BUILDER · ALWAYS LEARNING</p>
+              <h2 id="about-title">A little bit of <em>theory.</em><br>A lot of <em>making.</em></h2>
             </div>
-            <p class="work-heading__note">A selection of experiments and products across AI, the web, and the world around us.</p>
+            <div class="about-copy">
+              <p id="about-summary"></p>
+              <div class="language-note"><span class="small-label">I SPEAK</span><span id="spoken-languages"></span></div>
+            </div>
+          </div>
+          <div class="focus-grid" id="focus-areas"></div>
+        </div>
+      </section>
+
+      <section class="projects-section section-pad" id="projects" aria-labelledby="projects-title">
+        <div class="shell">
+          <div class="section-kicker"><span>02</span><span>SELECTED PROJECTS</span><i></i><span id="project-count">00 BUILDS</span></div>
+          <div class="section-heading">
+            <div><p class="eyebrow">FROM IDEA TO SOMETHING REAL</p><h2 id="projects-title">Things I've <em>made.</em></h2></div>
+            <p class="section-heading__note">A mix of full-stack products, AI experiments, maps, and systems I'm proud to have explored.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter projects">
             <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">ALL <span>00</span></button>
-            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI / SYSTEMS <span>00</span></button>
-            <button class="filter" type="button" data-filter="web" aria-pressed="false">WEB / PRODUCT <span>00</span></button>
-            <button class="filter" type="button" data-filter="data" aria-pressed="false">DATA / MAPS <span>00</span></button>
+            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; AGENTS <span>00</span></button>
+            <button class="filter" type="button" data-filter="web" aria-pressed="false">WEB APPS <span>00</span></button>
+            <button class="filter" type="button" data-filter="data" aria-pressed="false">DATA &amp; MAPS <span>00</span></button>
           </div>
           <div class="project-grid" id="project-grid" aria-live="polite"></div>
-          <p class="empty-state" id="empty-state" hidden>No projects in this channel yet.</p>
-          <div class="work-footer"><span>END OF CURRENT INDEX</span><a href="https://github.com/titasgarai?tab=repositories" target="_blank" rel="noreferrer">BROWSE ALL REPOSITORIES <span aria-hidden="true">↗</span></a></div>
+          <p class="empty-state" id="empty-state" hidden>No projects in this category yet.</p>
+          <div class="projects-footnote"><span>MORE IDEAS ARE ALWAYS IN PROGRESS</span><a href="https://github.com/titasgarai?tab=repositories" target="_blank" rel="noreferrer">FIND ME ON GITHUB <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
 
-      <section class="manifesto section-pad" id="about" aria-labelledby="about-title">
-        <div class="shell manifesto__inner">
-          <div class="section-topline section-topline--light"><span>02 — A SHORT FIELD NOTE</span><span>NO. 001 / TG</span></div>
-          <div class="manifesto__intro">
-            <p class="eyebrow">A PRACTICAL KIND OF CURIOSITY</p>
-            <h2 id="about-title">The interesting part is where <span>technology meets real life.</span></h2>
-          </div>
-          <div class="manifesto__rows">
-            <details class="manifesto-row" open>
-              <summary><span class="manifesto-row__number">01</span><span>BUILD FOR PEOPLE, NOT JUST DEMOS</span><span class="manifesto-row__icon" aria-hidden="true">+</span></summary>
-              <p>I like turning complex ideas into tools that feel clear and useful — from explaining suspicious messages to making air-quality information easier to act on.</p>
-            </details>
-            <details class="manifesto-row">
-              <summary><span class="manifesto-row__number">02</span><span>FOLLOW THE DATA</span><span class="manifesto-row__icon" aria-hidden="true">+</span></summary>
-              <p>Maps, live readings, and grounded answers make software more trustworthy. I enjoy building interfaces that show where information comes from and what it means.</p>
-            </details>
-            <details class="manifesto-row">
-              <summary><span class="manifesto-row__number">03</span><span>MAKE THE SYSTEM MAKE SENSE</span><span class="manifesto-row__icon" aria-hidden="true">+</span></summary>
-              <p>From retrieval pipelines to multi-agent workflows, I explore how thoughtful engineering can make AI applications more structured, explainable, and useful.</p>
-            </details>
-            <details class="manifesto-row">
-              <summary><span class="manifesto-row__number">04</span><span>LEARN BY SHIPPING</span><span class="manifesto-row__icon" aria-hidden="true">+</span></summary>
-              <p>Each project is a chance to learn a new tool, test an idea, and make something real. The work keeps evolving — so does this portfolio.</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="toolkit section-pad" id="stack" aria-labelledby="stack-title">
+      <section class="skills-section section-pad" id="skills" aria-labelledby="skills-title">
         <div class="shell">
-          <div class="section-topline"><span>03 — CURRENT TOOLKIT</span><span>UPDATED WITH THE WORK</span></div>
-          <div class="toolkit__layout">
-            <div>
-              <p class="eyebrow">TOOLS ARE A STARTING POINT</p>
-              <h2 id="stack-title">A growing<br><span>set of instruments.</span></h2>
-              <p class="toolkit__note">Technologies used across the projects in this portfolio. The list is data-driven and will grow with the work.</p>
+          <div class="section-kicker"><span>03</span><span>MY TOOLKIT</span><i></i><span>LEARNING IN PUBLIC</span></div>
+          <div class="section-heading">
+            <div><p class="eyebrow">A GROWING SET OF TOOLS</p><h2 id="skills-title">How I like to <em>build.</em></h2></div>
+            <p class="section-heading__note">The tools change. The curiosity stays. Here are some of the technologies and ideas I work with.</p>
+          </div>
+          <div class="skill-groups" id="skill-groups"></div>
+        </div>
+      </section>
+
+      <section class="journey-section section-pad" id="journey" aria-labelledby="journey-title">
+        <div class="shell">
+          <div class="section-kicker"><span>04</span><span>EDUCATION &amp; EXPERIENCE</span><i></i><span>STILL IN MOTION</span></div>
+          <div class="section-heading">
+            <div><p class="eyebrow">THE LEARNING NEVER REALLY STOPS</p><h2 id="journey-title">Where I've <em>been.</em></h2></div>
+            <p class="section-heading__note">Two learning paths, one internship, and a lot of questions that turn into projects.</p>
+          </div>
+          <div class="journey-grid">
+            <div class="journey-column">
+              <h3 class="column-title"><span class="column-title__icon">01</span>EDUCATION</h3>
+              <div class="timeline" id="education-list"></div>
             </div>
-            <div class="skill-list" id="skill-list" aria-label="Technologies and skills"></div>
+            <div class="journey-column">
+              <h3 class="column-title"><span class="column-title__icon">02</span>EXPERIENCE</h3>
+              <div class="timeline" id="experience-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="recognition-section section-pad" id="recognition" aria-labelledby="recognition-title">
+        <div class="shell">
+          <div class="section-kicker"><span>05</span><span>RECOGNITION &amp; LEARNING</span><i></i><span>SMALL MILESTONES COUNT</span></div>
+          <div class="section-heading">
+            <div><p class="eyebrow">A FEW THINGS ALONG THE WAY</p><h2 id="recognition-title">Showing up, <em>learning more.</em></h2></div>
+          </div>
+          <div class="recognition-grid">
+            <div class="recognition-panel">
+              <h3 class="column-title"><span class="column-title__icon">✳</span>HACKATHONS &amp; ACHIEVEMENTS</h3>
+              <div class="list-stack" id="achievement-list"></div>
+            </div>
+            <div class="recognition-panel">
+              <h3 class="column-title"><span class="column-title__icon">✳</span>CERTIFICATES &amp; PROGRAMS</h3>
+              <div class="list-stack" id="certification-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="coding-section section-pad" id="coding" aria-labelledby="coding-title">
+        <div class="shell coding-panel">
+          <div class="coding-copy">
+            <div class="section-kicker section-kicker--light"><span>06</span><span>PROBLEM SOLVING</span><i></i><span>ONE PROBLEM AT A TIME</span></div>
+            <p class="eyebrow">ALGORITHMS &amp; DATA STRUCTURES</p>
+            <h2 id="coding-title">Curiosity, with a <em>time limit.</em></h2>
+            <p class="coding-summary">I practice problem solving alongside building products — a useful way to sharpen fundamentals and stay comfortable with the details.</p>
+            <div class="coding-languages" id="coding-languages"></div>
+          </div>
+          <div class="coding-side">
+            <p class="small-label">PLATFORMS I PRACTICE ON</p>
+            <div class="coding-platforms" id="coding-platforms"></div>
+            <div class="coding-milestones" id="coding-milestones"></div>
           </div>
         </div>
       </section>
 
       <section class="contact-section section-pad" id="contact" aria-labelledby="contact-title">
         <div class="shell">
-          <div class="section-topline"><span>04 — THE NEXT SIGNAL</span><span>INBOUND CHANNELS OPEN</span></div>
-          <div class="contact__body">
-            <p class="eyebrow">HAVE A GOOD QUESTION OR PROJECT?</p>
-            <h2 id="contact-title">Let's make<br><span>something matter.</span></h2>
-            <div class="contact__links" id="social-links"></div>
+          <div class="section-kicker"><span>07</span><span>LET'S CONNECT</span><i></i><span>GOOD THINGS START WITH A HELLO</span></div>
+          <div class="contact-body">
+            <div>
+              <p class="eyebrow">OPEN TO SOFTWARE, AI &amp; DATA SCIENCE INTERNSHIPS</p>
+              <h2 id="contact-title">Have an idea?<br><em>Let's talk.</em></h2>
+            </div>
+            <div class="contact-copy">
+              <p>I'm always glad to meet people building thoughtful things. Find me on GitHub or LinkedIn — I'd love to hear what you're working on.</p>
+              <div class="contact-links" id="social-links"></div>
+            </div>
           </div>
           <footer class="footer">
-            <span>© <span id="year"></span> <span data-profile="name">Titas Garai</span></span>
-            <span>BUILT WITH CURIOSITY <span class="footer__spark" aria-hidden="true">✳</span></span>
+            <span id="copyright">© 2026 Titas Garai</span>
+            <span>MADE WITH CARE IN WEST BENGAL <span class="footer__spark" aria-hidden="true">✳</span></span>
             <a href="#home">BACK TO TOP ↑</a>
           </footer>
         </div>

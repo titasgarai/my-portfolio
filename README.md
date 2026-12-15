@@ -1,10 +1,10 @@
 # Titas Garai — Interactive Portfolio
 
-A responsive, data-driven portfolio with a midnight observatory visual system: a custom animated particle field, project filters, expandable field notes, reveal-on-scroll transitions, and reduced-motion support. Built as a lightweight static site with HTML, CSS, and vanilla JavaScript.
+A responsive personal portfolio with a warm, easy-on-the-eyes palette. It introduces Titas, his BCA and IIT Madras Data Science studies, full-stack and AI work, projects, skills, education, internship, achievements, and competitive-programming practice. Project filters, coursework details, and gentle reveal transitions keep it interactive without making the page noisy.
 
 ## Portfolio content
 
-The profile, skills, social links, and project cards are bound from [`data/portfolio.json`](data/portfolio.json). The profile copy is marked as a draft pending Titas's review. Education, work experience, and contact details are intentionally omitted until confirmed.
+The page reads profile, project, skill, education, experience, certification, achievement, and programming-practice details from [`data/portfolio.json`](data/portfolio.json). Unknown contact details, handles, and credentials are left empty rather than displayed as TODO placeholders.
 
 ## Run locally
 

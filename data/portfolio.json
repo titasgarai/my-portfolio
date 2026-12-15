@@ -1,84 +1,418 @@
 {
+  "meta": {
+    "siteTitle": "Titas Garai | Software, AI & Data Science Portfolio",
+    "siteDescription": "Titas Garai is a BCA and IIT Madras Data Science student building full-stack web apps, AI agents, and interactive data tools.",
+    "siteUrl": "https://titasgarai.github.io/my-portfolio/",
+    "githubRepo": "https://github.com/titasgarai/my-portfolio",
+    "lastUpdated": "2026-12-15"
+  },
   "profile": {
     "name": "Titas Garai",
-    "headline": "Student building AI-powered web apps and interactive data experiences",
-    "location": "Burdwan",
-    "summary": "I build practical software projects across AI, full-stack development, and interactive data visualization.",
-    "image": "https://avatars.githubusercontent.com/u/204531656",
-    "copyStatus": "draft"
-  },
-  "socials": [
-    {
-      "label": "GitHub",
-      "url": "https://github.com/titasgarai"
+    "username": "titasgarai",
+    "headline": "Full-Stack Developer · AI Agent Builder · Data Science Student",
+    "location": "West Bengal, India",
+    "availability": "Open to software engineering, AI application development, and data science internships",
+    "avatarUrl": "https://github.com/titasgarai.png",
+    "resumeUrl": null,
+    "contact": {
+      "email": null,
+      "phone": null
     },
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/titas-garai2004/"
+    "socials": {
+      "github": "https://github.com/titasgarai",
+      "linkedin": "https://www.linkedin.com/in/titas-garai2004/",
+      "leetcode": null,
+      "geeksforgeeks": null,
+      "hackerrank": null,
+      "unstop": null
     }
-  ],
-  "skills": [
-    "TypeScript",
-    "JavaScript",
-    "Python",
-    "React",
-    "Next.js",
-    "Vite",
-    "Tailwind CSS",
-    "FastAPI",
-    "Generative AI",
-    "Retrieval-Augmented Generation",
-    "Model Context Protocol",
-    "Agent-to-Agent Protocol",
-    "Leaflet",
-    "Chart.js"
-  ],
+  },
+  "hero": {
+    "greeting": "Hi, I'm Titas.",
+    "tagline": "I build full-stack products, AI agents, and interactive data experiences.",
+    "subtagline": "I'm studying Computer Applications at Manipal University Jaipur and Data Science through IIT Madras, while learning by shipping real projects.",
+    "highlights": [
+      { "label": "I'm focused on", "value": "Full-stack & agentic AI" },
+      { "label": "I work with", "value": "C++, Python, TypeScript" },
+      { "label": "Currently studying", "value": "BCA + IIT Madras BS" }
+    ]
+  },
+  "about": {
+    "summary": "I'm an undergraduate pursuing a Bachelor of Computer Applications at Manipal University Jaipur alongside the IIT Madras BS in Data Science online program. I enjoy taking ideas from architecture to deployed software — from security-conscious AI web apps and tool-using agents to 3D knowledge visualizations and geospatial dashboards.",
+    "focusAreas": [
+      "Full-stack web applications with React, TypeScript, FastAPI, and PostgreSQL",
+      "Agentic AI workflows, evaluation, Gemini, Google ADK, RAG, and Neo4j",
+      "Interactive geospatial and 3D visualizations with Three.js, Leaflet, and OpenStreetMap",
+      "Competitive programming and algorithms with C++ and Python"
+    ],
+    "languagesSpoken": ["English", "Bengali"]
+  },
+  "skills": {
+    "programmingLanguages": [
+      "C++ (GCC 13.2.0)",
+      "Python 3",
+      "TypeScript",
+      "JavaScript",
+      "Java",
+      "C",
+      "SQL",
+      "PL/SQL"
+    ],
+    "frontendAndVisualization": [
+      "React",
+      "React Native",
+      "Three.js",
+      "React Three Fiber",
+      "Leaflet",
+      "HTML5",
+      "CSS3",
+      "WAI-ARIA accessibility"
+    ],
+    "backendAndDatabases": [
+      "FastAPI",
+      "PostgreSQL",
+      "Neo4j",
+      "Firebase",
+      "REST APIs"
+    ],
+    "aiAndData": [
+      "Gemini API",
+      "Multi-turn tool-calling agents",
+      "Google ADK",
+      "Retrieval-augmented generation (RAG)",
+      "Statistical modeling",
+      "Google Sheets"
+    ],
+    "toolsAndDeployment": [
+      "Git",
+      "GitHub",
+      "Vercel",
+      "GitHub Pages",
+      "GitHub Copilot",
+      "Codex CLI"
+    ]
+  },
   "projects": [
     {
-      "name": "AI Scam Shield",
-      "description": "A full-stack scam message and link analyzer that combines deterministic risk checks with explainable AI guidance.",
-      "url": "https://github.com/titasgarai/scam-shield",
-      "demoUrl": "https://scam-shield-two-swart.vercel.app",
-      "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Gemini", "Vitest"],
-      "featured": true
+      "id": "scam-shield",
+      "title": "AI Scam Shield",
+      "featured": true,
+      "category": "AI / Full-Stack Security",
+      "event": "PromptWars × Sphoorthy Engineering College · #BuildwithAI",
+      "summary": "A full-stack scam-message and malicious-URL analyzer combining deterministic heuristics with Gemini analysis and a dependable fallback path.",
+      "highlights": [
+        "Added SSRF-aware URL handling, XML escaping, and security headers.",
+        "Combined Gemini analysis with deterministic fallback and accessible interface patterns.",
+        "Project notes report 25 automated tests and 6/6 live smoke checks."
+      ],
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "Gemini API",
+        "Heuristics",
+        "Vercel"
+      ],
+      "githubUrl": "https://github.com/titasgarai/scam-shield",
+      "liveUrl": "https://scam-shield-two-swart.vercel.app",
+      "status": "Deployed"
     },
     {
-      "name": "VayuGuide",
-      "description": "An air-quality assistant that turns Indian station telemetry into household-specific routines and recommendations.",
-      "url": "https://github.com/titasgarai/vayuguide",
-      "demoUrl": "https://vayuguide.vercel.app",
-      "technologies": ["Next.js", "TypeScript", "Tailwind CSS", "Gemini", "Zod"],
-      "featured": true
+      "id": "vayuguide",
+      "title": "VayuGuide",
+      "featured": true,
+      "category": "AI / Environmental Analytics",
+      "event": "Personal project · Hackathon build",
+      "summary": "An air-quality assistant that turns Indian city and station readings into clear, household-aware routines and recommendations.",
+      "highlights": [
+        "Built an interactive map for exploring air quality across major Indian cities.",
+        "Added bounded fetch timeouts, a single Gemini retry, and continuous integration checks.",
+        "Improved keyboard and screen-reader access with WAI-ARIA patterns."
+      ],
+      "techStack": [
+        "TypeScript",
+        "Next.js",
+        "Gemini API",
+        "Interactive maps",
+        "WAI-ARIA"
+      ],
+      "githubUrl": "https://github.com/titasgarai/vayuguide",
+      "liveUrl": "https://vayuguide.vercel.app",
+      "status": "Deployed"
     },
     {
-      "name": "West Bengal River Atlas",
-      "description": "An interactive map for exploring West Bengal rivers, districts, infrastructure, and hydrological telemetry.",
-      "url": "https://github.com/titasgarai/wb-river-atlas",
-      "demoUrl": "https://titasgarai.github.io/wb-river-atlas/",
-      "technologies": ["JavaScript", "Leaflet", "Chart.js"],
-      "featured": true
+      "id": "wb-river-atlas",
+      "title": "West Bengal River Atlas",
+      "featured": true,
+      "category": "Geospatial / Data Visualization",
+      "event": "Personal project",
+      "summary": "An interactive hydrology atlas for exploring rivers, districts, infrastructure, and water data across West Bengal.",
+      "highlights": [
+        "Brings together river geometries, map layers, cultural geography, and OpenStreetMap tiles.",
+        "Explores CWC/NWDP telemetry and Open-Meteo GloFAS flood forecasts."
+      ],
+      "techStack": [
+        "Leaflet",
+        "OpenStreetMap",
+        "Open-Meteo GloFAS",
+        "GeoJSON",
+        "JavaScript"
+      ],
+      "githubUrl": "https://github.com/titasgarai/wb-river-atlas",
+      "liveUrl": "https://titasgarai.github.io/wb-river-atlas/",
+      "status": "Prototype"
     },
     {
-      "name": "Once Upon Agentic AI",
-      "description": "A multi-agent fantasy game master that combines specialized agents, MCP tools, and A2A communication.",
-      "url": "https://github.com/titasgarai/once-upon-agentic-ai",
-      "demoUrl": "https://once-upon-agentic-ai.onrender.com",
-      "technologies": ["Python", "FastAPI", "Strands Agents", "MCP", "A2A"],
-      "featured": true
+      "id": "once-upon-agentic-ai",
+      "title": "Once Upon Agentic AI",
+      "featured": true,
+      "category": "Agentic AI",
+      "event": "Personal project",
+      "summary": "A fantasy game master built as a team of specialist AI agents that collaborate over MCP and Agent-to-Agent protocols.",
+      "highlights": [
+        "Connects a FastAPI game-master service to rules, character, and dice-tool agents.",
+        "Explores retrieval-augmented rules lookup, structured responses, and persistent character data."
+      ],
+      "techStack": [
+        "Python",
+        "FastAPI",
+        "Strands Agents",
+        "MCP",
+        "A2A",
+        "ChromaDB"
+      ],
+      "githubUrl": "https://github.com/titasgarai/once-upon-agentic-ai",
+      "liveUrl": "https://once-upon-agentic-ai.onrender.com",
+      "status": "Published"
     },
     {
-      "name": "EventPilot AI",
-      "description": "An AI event-planning assistant for budgets, schedules, vendor planning, and event-day coordination.",
-      "url": "https://github.com/titasgarai/EventPilot-AI",
-      "technologies": ["React", "TypeScript", "Vite", "Tailwind CSS", "Gemini"],
-      "featured": true
+      "id": "eventpilot-ai",
+      "title": "EventPilot AI",
+      "featured": true,
+      "category": "AI Web App",
+      "event": "Personal project",
+      "summary": "An AI project manager for planning events, turning an idea into budgets, milestones, a run of show, and practical next steps.",
+      "highlights": [
+        "Adapts its planning flow for weddings, birthdays, community gatherings, online events, and custom celebrations.",
+        "Pairs Gemini-generated plans with an offline simulation mode and browser-based persistence."
+      ],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Gemini API"
+      ],
+      "githubUrl": "https://github.com/titasgarai/EventPilot-AI",
+      "liveUrl": null,
+      "status": "Published"
     },
     {
-      "name": "GDG MUJ RAG Workshop",
-      "description": "A workshop project demonstrating multi-PDF ingestion, hybrid retrieval, OCR fallback, and cited answers.",
-      "url": "https://github.com/titasgarai/GDGMUJ_RAG_Workshop",
-      "technologies": ["Python", "RAG", "BM25", "Embeddings", "OCR"],
-      "featured": false
+      "id": "gdg-muj-rag-workshop",
+      "title": "Multi-PDF RAG Workshop",
+      "featured": true,
+      "category": "AI / Retrieval",
+      "event": "GDG on Campus · Manipal University Jaipur",
+      "summary": "A workshop project showing how to search across multiple PDFs and produce grounded answers with source citations.",
+      "highlights": [
+        "Combines BM25 keyword search with dense embeddings and Reciprocal Rank Fusion.",
+        "Includes OCR fallback for scanned documents and cited answer synthesis."
+      ],
+      "techStack": [
+        "Python",
+        "RAG",
+        "BM25",
+        "Embeddings",
+        "OCR",
+        "Groq"
+      ],
+      "githubUrl": "https://github.com/titasgarai/GDGMUJ_RAG_Workshop",
+      "liveUrl": null,
+      "status": "Workshop project"
+    },
+    {
+      "id": "isroverse",
+      "title": "ISROverse",
+      "featured": true,
+      "category": "3D / Knowledge Graph / AI",
+      "event": "Active build",
+      "summary": "An immersive 3D universe and research knowledge graph for exploring India's space research, missions, and publications.",
+      "highlights": [
+        "Combines a Three.js space visualization with a research-focused knowledge graph.",
+        "Planned architecture spans FastAPI, Neo4j, PostgreSQL, RAG, and Gemini agents."
+      ],
+      "techStack": [
+        "React",
+        "TypeScript",
+        "Three.js",
+        "React Three Fiber",
+        "FastAPI",
+        "Neo4j",
+        "PostgreSQL",
+        "RAG",
+        "Gemini"
+      ],
+      "githubUrl": null,
+      "liveUrl": null,
+      "status": "In development · Private"
+    },
+    {
+      "id": "orchestrate-media-agent",
+      "title": "Multi-Turn Tool-Calling Media Agent",
+      "featured": false,
+      "category": "AI Agent Engineering",
+      "event": "HackerRank Orchestrate · December 2026",
+      "summary": "A multi-turn Gemini agent project for indexing a media library and evaluating tool use across a large set of cases.",
+      "highlights": [
+        "Worked with an 88-file media index and a 500-case evaluation set.",
+        "Compared Gemini Flash-Lite variants and checked deterministic outputs, traces, and structured submissions."
+      ],
+      "techStack": [
+        "Python",
+        "Gemini API",
+        "Tool calling",
+        "Evaluation harness"
+      ],
+      "githubUrl": null,
+      "liveUrl": null,
+      "status": "Hackathon submission"
+    },
+    {
+      "id": "snapquiz",
+      "title": "SnapQuiz",
+      "featured": false,
+      "category": "Automation / Web",
+      "event": "Personal project",
+      "summary": "A private automation project for creating Binance word-hint solution videos.",
+      "highlights": [
+        "Project details and source are not publicly linked."
+      ],
+      "techStack": [],
+      "githubUrl": null,
+      "liveUrl": null,
+      "status": "Private project"
     }
-  ]
+  ],
+  "experience": [
+    {
+      "role": "Summer Intern",
+      "organization": "Ghani Khan Choudhury Institute of Engineering and Technology (GKCIET)",
+      "duration": "1 month",
+      "location": "West Bengal, India",
+      "summary": "Completed a summer internship focused on programming fundamentals and hardware-software integration.",
+      "highlights": [
+        "Worked on practical programming assignments and hardware-software integration workflows."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor of Computer Applications (BCA)",
+      "institution": "Manipal University Jaipur",
+      "status": "Semester IV · July 2026 session",
+      "coursework": [
+        "Python Programming",
+        "Software Engineering",
+        "Data Mining & Data Warehousing",
+        "Network Security",
+        "Operating Systems",
+        "Data Communication & Protocols",
+        "Artificial Intelligence",
+        "Computer Organization & Architecture"
+      ]
+    },
+    {
+      "degree": "BS in Data Science",
+      "institution": "IIT Madras · Online program",
+      "status": "Ongoing · Statistics for Data Science II",
+      "coursework": [
+        "Probability distributions",
+        "Expectation, variance & covariance",
+        "Bivariate visualization & statistical modeling"
+      ]
+    },
+    {
+      "degree": "Higher Secondary & Secondary Education",
+      "institution": "Burdwan CMS High School / Ramharipur Ramakrishna Mission High School",
+      "status": "Completed · Madhyamik Pariksha, 2020",
+      "coursework": []
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Aspire Leaders Program",
+      "issuer": "Aspire Institute",
+      "year": "2025",
+      "details": "Completed 40 hours of structured leadership and career development coursework."
+    },
+    {
+      "title": "IBM AI/ML Program",
+      "issuer": "IBM / Edunet Foundation",
+      "year": null,
+      "details": "Applied training in artificial intelligence and machine learning fundamentals."
+    },
+    {
+      "title": "React Native App Development Bootcamp",
+      "issuer": null,
+      "year": null,
+      "details": "Hands-on cross-platform mobile application development."
+    },
+    {
+      "title": "APJ-RAISE Research Assessment",
+      "issuer": "APJ-RAISE",
+      "year": "2026",
+      "details": "Research assessment."
+    },
+    {
+      "title": "Microsoft PowerPoint Presentation Design",
+      "issuer": null,
+      "year": null,
+      "details": "Visual communication and presentation design."
+    },
+    {
+      "title": "Postman API Fundamentals Student Expert",
+      "issuer": "Postman",
+      "year": null,
+      "details": "API testing, collections, and REST workflow fundamentals."
+    }
+  ],
+  "hackathonsAndAchievements": [
+    {
+      "title": "Amazon Student Bootcamp",
+      "role": "Shortlisted candidate",
+      "year": "2026"
+    },
+    {
+      "title": "HackerRank Orchestrate Hackathon",
+      "role": "Participant · Multi-turn AI agent track",
+      "year": "2026"
+    },
+    {
+      "title": "PromptWars × Sphoorthy Engineering College",
+      "role": "Builder · AI Scam Shield",
+      "year": "2026"
+    },
+    {
+      "title": "Google Cloud Agentic AI Hackathon",
+      "role": "Participant",
+      "year": "2025–2026"
+    },
+    {
+      "title": "Fund My Crazy 2026 · Our Education theme",
+      "role": "Concept designer · Adaptive multimodal AI classroom",
+      "year": "2026"
+    },
+    {
+      "title": "National & campus quizzes",
+      "role": "TATA Crucible Campus Quiz, BrainOff Quiz, and Market-It",
+      "year": "2025–2026"
+    }
+  ],
+  "competitiveProgramming": {
+    "primaryLanguages": ["C++ (GCC 13.2.0)", "Python 3"],
+    "platforms": ["LeetCode", "GeeksforGeeks", "HackerRank", "Unstop"],
+    "milestones": [
+      "Participated in the 60-day GeeksforGeeks × NPCI DSA challenge (#geekstreak60, March 2026).",
+      "Regularly work through daily Problem of the Day challenges across algorithms and data structures."
+    ]
+  }
 }
