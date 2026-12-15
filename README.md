@@ -1,25 +1,44 @@
-# Titas Garai — Interactive Portfolio
+<p align="center">
+  <img src="./readme-banner.svg" alt="Titas Garai — portfolio" width="100%">
+</p>
 
-A responsive personal portfolio with a warm, easy-on-the-eyes palette. It introduces Titas, his BCA and IIT Madras Data Science studies, full-stack and AI work, projects, skills, education, internship, achievements, and competitive-programming practice. Project filters, coursework details, and gentle reveal transitions keep it interactive without making the page noisy.
+<p align="center">
+  <a href="https://titasgarai.github.io/my-portfolio/">Open the portfolio</a> ·
+  <a href="https://github.com/titasgarai/my-portfolio#explore">Explore this project</a>
+</p>
 
-## Portfolio content
+<p align="center">
+  A warm, interactive portfolio about the work, learning, and curiosity behind each project.
+</p>
 
-The page reads profile, project, skill, education, experience, certification, achievement, and programming-practice details from [`data/portfolio.json`](data/portfolio.json). Unknown contact details, handles, and credentials are left empty rather than displayed as TODO placeholders.
+## Explore
 
-## Edit project tiles without code
+| [Portfolio](https://titasgarai.github.io/my-portfolio/) | [Projects](https://titasgarai.github.io/my-portfolio/#projects) | [About](https://titasgarai.github.io/my-portfolio/#about) | [Journey](https://titasgarai.github.io/my-portfolio/#journey) | [Contact](https://titasgarai.github.io/my-portfolio/#contact) |
+|:--:|:--:|:--:|:--:|:--:|
 
-Open [`admin.html`](admin.html) (or choose **Project Editor** in the portfolio footer) to add, edit, feature, or remove project cards with a form. Draft edits are saved in that browser only; use **Download JSON** to export the updated portfolio, then upload it as `data/portfolio.json` in the GitHub web interface to publish. The editor intentionally has no login or GitHub token because this static site has no secure server-side write path.
+<details>
+  <summary><strong>What can I explore?</strong></summary>
+  <br>
+  Browse selected projects, filter them by area, open coursework details, and follow the education and experience timeline. Gentle motion and transitions add a little life while keeping the page calm and readable.
+</details>
 
-## Run locally
+<details>
+  <summary><strong>What's inside the portfolio?</strong></summary>
+  <br>
+  The page is built with HTML, CSS, and JavaScript. Profile and project content is loaded from <a href="./data/portfolio.json">the portfolio data file</a>; the layout adapts to mobile screens and respects reduced-motion preferences.
+</details>
 
-Serve this directory over HTTP (the page fetches its JSON data at runtime):
+<details>
+  <summary><strong>Run it locally</strong></summary>
+  <br>
 
-```bash
-python3 -m http.server 8000
-```
+  ```bash
+  python3 -m http.server 8000
+  ```
 
-Open `http://localhost:8000`.
+  Then open <a href="http://localhost:8000">localhost:8000</a>.
+</details>
 
-## Publish with GitHub Pages
+## Explore this project
 
-The workflow in `.github/workflows/pages.yml` publishes the repository root on every push to `main` and enables Pages if needed. The site URL is `https://titasgarai.github.io/my-portfolio/`.
+The site is published with GitHub Pages and deploys from `main`. The portfolio data is kept separate from the page structure, making it straightforward to update the public profile and project details.

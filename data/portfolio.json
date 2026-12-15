@@ -41,7 +41,7 @@
     "summary": "I'm an undergraduate pursuing a Bachelor of Computer Applications at Manipal University Jaipur alongside the IIT Madras BS in Data Science online program. I enjoy taking ideas from architecture to deployed software — from security-conscious AI web apps and tool-using agents to 3D knowledge visualizations and geospatial dashboards.",
     "focusAreas": [
       "Full-stack web applications with React, TypeScript, FastAPI, and PostgreSQL",
-      "Agentic AI workflows, evaluation, Gemini, Google ADK, RAG, and Neo4j",
+      "Agentic AI workflows, evaluation, retrieval systems, and graph databases",
       "Interactive geospatial and 3D visualizations with Three.js, Leaflet, and OpenStreetMap",
       "Competitive programming and algorithms with C++ and Python"
     ],
@@ -76,9 +76,9 @@
       "REST APIs"
     ],
     "aiAndData": [
-      "Gemini API",
+      "LLM APIs",
       "Multi-turn tool-calling agents",
-      "Google ADK",
+      "Agent orchestration",
       "Retrieval-augmented generation (RAG)",
       "Statistical modeling",
       "Google Sheets"
@@ -99,16 +99,16 @@
       "featured": true,
       "category": "AI / Full-Stack Security",
       "event": "PromptWars × Sphoorthy Engineering College · #BuildwithAI",
-      "summary": "A full-stack scam-message and malicious-URL analyzer combining deterministic heuristics with Gemini analysis and a dependable fallback path.",
+      "summary": "A full-stack scam-message and malicious-URL analyzer combining deterministic heuristics with AI-assisted analysis and a dependable fallback path.",
       "highlights": [
         "Added SSRF-aware URL handling, XML escaping, and security headers.",
-        "Combined Gemini analysis with deterministic fallback and accessible interface patterns.",
+        "Combined AI-assisted analysis with deterministic fallback and accessible interface patterns.",
         "Project notes report 25 automated tests and 6/6 live smoke checks."
       ],
       "techStack": [
         "TypeScript",
         "Next.js",
-        "Gemini API",
+        "AI analysis API",
         "Heuristics",
         "Vercel"
       ],
@@ -125,13 +125,13 @@
       "summary": "An air-quality assistant that turns Indian city and station readings into clear, household-aware routines and recommendations.",
       "highlights": [
         "Built an interactive map for exploring air quality across major Indian cities.",
-        "Added bounded fetch timeouts, a single Gemini retry, and continuous integration checks.",
+        "Added bounded fetch timeouts, a single AI-service retry, and continuous integration checks.",
         "Improved keyboard and screen-reader access with WAI-ARIA patterns."
       ],
       "techStack": [
         "TypeScript",
         "Next.js",
-        "Gemini API",
+        "AI integration",
         "Interactive maps",
         "WAI-ARIA"
       ],
@@ -193,14 +193,14 @@
       "summary": "An AI project manager for planning events, turning an idea into budgets, milestones, a run of show, and practical next steps.",
       "highlights": [
         "Adapts its planning flow for weddings, birthdays, community gatherings, online events, and custom celebrations.",
-        "Pairs Gemini-generated plans with an offline simulation mode and browser-based persistence."
+        "Pairs AI-generated plans with an offline simulation mode and browser-based persistence."
       ],
       "techStack": [
         "React",
         "TypeScript",
         "Vite",
         "Tailwind CSS",
-        "Gemini API"
+        "AI integration"
       ],
       "githubUrl": "https://github.com/titasgarai/EventPilot-AI",
       "liveUrl": null,
@@ -223,7 +223,7 @@
         "BM25",
         "Embeddings",
         "OCR",
-        "Groq"
+        "LLM API"
       ],
       "githubUrl": "https://github.com/titasgarai/GDGMUJ_RAG_Workshop",
       "liveUrl": null,
@@ -238,7 +238,7 @@
       "summary": "An immersive 3D universe and research knowledge graph for exploring India's space research, missions, and publications.",
       "highlights": [
         "Combines a Three.js space visualization with a research-focused knowledge graph.",
-        "Planned architecture spans FastAPI, Neo4j, PostgreSQL, RAG, and Gemini agents."
+        "Planned architecture spans FastAPI, a graph database, PostgreSQL, retrieval, and AI agents."
       ],
       "techStack": [
         "React",
@@ -249,7 +249,7 @@
         "Neo4j",
         "PostgreSQL",
         "RAG",
-        "Gemini"
+        "AI agents"
       ],
       "githubUrl": null,
       "liveUrl": null,
@@ -261,14 +261,14 @@
       "featured": false,
       "category": "AI Agent Engineering",
       "event": "HackerRank Orchestrate · December 2026",
-      "summary": "A multi-turn Gemini agent project for indexing a media library and evaluating tool use across a large set of cases.",
+      "summary": "A multi-turn AI agent project for indexing a media library and evaluating tool use across a large set of cases.",
       "highlights": [
         "Worked with an 88-file media index and a 500-case evaluation set.",
-        "Compared Gemini Flash-Lite variants and checked deterministic outputs, traces, and structured submissions."
+        "Compared lightweight model configurations and checked deterministic outputs, traces, and structured submissions."
       ],
       "techStack": [
         "Python",
-        "Gemini API",
+        "AI API",
         "Tool calling",
         "Evaluation harness"
       ],
