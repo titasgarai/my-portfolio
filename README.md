@@ -18,4 +18,4 @@ Open `http://localhost:8000`.
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` publishes the repository root on every push to `main` and attempts to enable Pages automatically. The site URL will be `https://titasgarai.github.io/my-portfolio/`.
+Before the first deployment, make the repository public and set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Then run the workflow from the Actions tab or push to `main`. The site URL will be `https://titasgarai.github.io/my-portfolio/`.
