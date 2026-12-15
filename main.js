@@ -1,4 +1,5 @@
 const profilePath = new URL("./data/portfolio.json", window.location.href);
+const draftStorageKey = "titas-portfolio-project-draft-v1";
 const grid = document.querySelector("#project-grid");
 const emptyState = document.querySelector("#empty-state");
 const filterButtons = [...document.querySelectorAll(".filter")];
@@ -41,7 +42,9 @@ function projectCategory(project) {
 }
 
 function renderProjects(projects, selected = "all") {
-  const visible = projects.filter((project) => selected === "all" || projectCategory(project) === selected);
+  const visible = projects
+    .filter((project) => selected === "all" || projectCategory(project) === selected)
+    .sort((left, right) => Number(Boolean(right.featured)) - Number(Boolean(left.featured)));
   grid.innerHTML = visible.map((project, index) => {
     const sourceUrl = safeUrl(project.githubUrl);
     const liveUrl = safeUrl(project.liveUrl);
@@ -298,6 +301,19 @@ async function init() {
     const required = ["meta", "profile", "hero", "about", "skills", "projects", "education", "experience", "certifications", "hackathonsAndAchievements", "competitiveProgramming"];
     if (required.some((key) => data[key] == null) || !Array.isArray(data.projects)) {
       throw new Error("Portfolio data has an invalid shape");
+    }
+    try {
+      const savedDraft = window.localStorage.getItem(draftStorageKey);
+      if (savedDraft) {
+        const draft = JSON.parse(savedDraft);
+        if (Array.isArray(draft.projects) && draft.projects.every((project) =>
+          project.id && project.title && project.category && project.summary &&
+          Array.isArray(project.techStack) && Array.isArray(project.highlights))) {
+          data.projects = draft.projects;
+        }
+      }
+    } catch (error) {
+      console.warn("Could not read the local portfolio draft; showing published content.", error);
     }
     bindPortfolio(data);
     setupFilters(data.projects);

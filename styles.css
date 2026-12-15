@@ -53,6 +53,7 @@ img { display: block; max-width: 100%; }
 .eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; color: var(--muted); }
 .status-dot { flex: 0 0 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--olive); box-shadow: 0 0 0 4px rgb(101 115 95 / 13%); }
 .hero__hello { margin: 0 0 7px; color: var(--terracotta); font: italic 20px/1.25 var(--serif); }
+.hero__role { margin: 0 0 13px; color: var(--olive); font-size: 11px; font-weight: 600; letter-spacing: .025em; }
 h1, h2, h3, h4, p { margin-top: 0; }
 h1, h2 { font-weight: 500; line-height: 1.12; letter-spacing: -.045em; }
 h1 em, h2 em { color: var(--terracotta); font-family: var(--serif); font-weight: 400; }
