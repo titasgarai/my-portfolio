@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Resume of Titas Garai, full-stack developer and data science student.">
+    <title>Titas Garai | Resume</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #28332d;
+        --muted: #59645d;
+        --accent: #844b39;
+        --line: #ded8cd;
+        --paper: #fffdf8;
+        --soft: #f3f1e9;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: #e9e6de; font: 10px/1.45 Arial, sans-serif; }
+      a { color: inherit; text-decoration: none; }
+      .resume { width: min(210mm, 100%); min-height: 297mm; margin: 24px auto; padding: 15mm 16mm; background: var(--paper); box-shadow: 0 8px 35px rgb(40 51 45 / 12%); }
+      header { padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+      h1 { margin: 0; font: 700 29px/1.1 Georgia, serif; letter-spacing: -.5px; }
+      .headline { margin: 5px 0 8px; color: var(--accent); font-size: 11px; font-weight: 700; }
+      .contact { display: flex; flex-wrap: wrap; gap: 4px 13px; color: var(--muted); font-size: 9px; }
+      .contact a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 2px; }
+      main { display: grid; grid-template-columns: 1.65fr 1fr; gap: 21px; padding-top: 11px; }
+      section { margin-bottom: 11px; break-inside: avoid; }
+      h2 { margin: 0 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--accent); font: 700 10px/1.2 Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+      p { margin: 0; }
+      .summary { color: var(--muted); font-size: 10px; line-height: 1.55; }
+      .entry { margin: 0 0 8px; }
+      .entry:last-child { margin-bottom: 0; }
+      .entry-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+      h3 { margin: 0; font-size: 10px; line-height: 1.35; }
+      .date, .sub { color: var(--muted); font-size: 8.5px; }
+      .sub { margin-top: 1px; }
+      ul { margin: 3px 0 0; padding-left: 13px; color: var(--muted); }
+      li { margin: 1px 0; }
+      .skills { display: grid; gap: 5px; }
+      .skill-row { color: var(--muted); }
+      .skill-row strong { color: var(--ink); }
+      .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+      .pills span { padding: 3px 5px; border: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: 8px; }
+      .project-title { display: flex; justify-content: space-between; gap: 8px; }
+      .project-title a { color: var(--accent); font-size: 8px; white-space: nowrap; }
+      .project p { margin-top: 2px; color: var(--muted); }
+      .project ul { margin-top: 2px; }
+      .education { padding-left: 8px; border-left: 2px solid var(--line); }
+      .education + .education { margin-top: 8px; }
+      .note { color: var(--muted); font-size: 8.5px; }
+      .download { position: fixed; right: 20px; bottom: 20px; padding: 10px 14px; border: 0; color: white; background: var(--ink); font: 700 11px Arial, sans-serif; cursor: pointer; }
+      .download:hover { background: var(--accent); }
+      @page { size: A4; margin: 0; }
+      @media print {
+        body { background: white; font-size: 9px; }
+        .resume { width: auto; min-height: 0; margin: 0; padding: 13mm 15mm; box-shadow: none; }
+        main { gap: 18px; padding-top: 9px; }
+        section { margin-bottom: 9px; }
+        .download { display: none; }
+        a { color: inherit; }
+      }
+      @media (max-width: 700px) {
+        .resume { min-height: 100vh; margin: 0; padding: 24px 20px 80px; }
+        main { grid-template-columns: 1fr; gap: 0; }
+        .contact { gap: 4px 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="resume">
+      <header>
+        <h1>Titas Garai</h1>
+        <p class="headline">Full-Stack Developer · AI Application Builder · Data Science Student</p>
+        <div class="contact">
+          <span>West Bengal, India</span>
+          <a href="https://github.com/titasgarai">GitHub</a>
+          <a href="https://www.linkedin.com/in/titas-garai2004/">LinkedIn</a>
+          <a href="https://titasgarai.github.io/my-portfolio/">Portfolio</a>
+        </div>
+      </header>
+
+      <main>
+        <div>
+          <section>
+            <h2>Profile</h2>
+            <p class="summary">Undergraduate studying Computer Applications at Manipal University Jaipur and Data Science through IIT Madras. I build full-stack products and practical AI applications, with interests in security, agent workflows, geospatial data, and 3D visualization.</p>
+          </section>
+
+          <section>
+            <h2>Selected Projects</h2>
+            <article class="entry project">
+              <div class="project-title"><h3>AI Scam Shield</h3><a href="https://github.com/titasgarai/scam-shield">GitHub ↗</a></div>
+              <p>Full-stack scam-message and malicious-URL analysis using deterministic heuristics and AI-assisted analysis.</p>
+              <ul>
+                <li>Added SSRF-aware URL handling, XML escaping, and security headers.</li>
+                <li>Project notes report 25 automated tests and 6/6 live smoke checks.</li>
+              </ul>
+            </article>
+            <article class="entry project">
+              <div class="project-title"><h3>VayuGuide</h3><a href="https://github.com/titasgarai/vayuguide">GitHub ↗</a></div>
+              <p>Air-quality assistant with an interactive map for exploring Indian city and station readings.</p>
+              <ul><li>Added bounded network requests, service retry handling, and accessible interface patterns.</li></ul>
+            </article>
+            <article class="entry project">
+              <div class="project-title"><h3>West Bengal River Atlas</h3><a href="https://github.com/titasgarai/wb-river-atlas">GitHub ↗</a></div>
+              <p>Interactive hydrology atlas exploring rivers, districts, infrastructure, and water data.</p>
+              <ul><li>Combines geographic layers and river data with map-based exploration.</li></ul>
+            </article>
+            <article class="entry project">
+              <div class="project-title"><h3>Once Upon Agentic AI</h3><a href="https://github.com/titasgarai/once-upon-agentic-ai">GitHub ↗</a></div>
+              <p>Fantasy game master built around collaborating specialist agents and persistent character data.</p>
+            </article>
+            <article class="entry project">
+              <div class="project-title"><h3>Multi-PDF RAG Workshop</h3><a href="https://github.com/titasgarai/GDGMUJ_RAG_Workshop">GitHub ↗</a></div>
+              <p>Document search workshop combining keyword and dense retrieval, OCR fallback, and cited answers.</p>
+            </article>
+          </section>
+
+          <section>
+            <h2>Experience</h2>
+            <div class="entry">
+              <div class="entry-head"><h3>Summer Intern</h3><span class="date">1 month</span></div>
+              <p class="sub">Ghani Khan Choudhury Institute of Engineering and Technology · West Bengal</p>
+              <ul><li>Completed practical programming assignments and hardware-software integration work.</li></ul>
+            </div>
+          </section>
+        </div>
+
+        <aside>
+          <section>
+            <h2>Education</h2>
+            <div class="education">
+              <h3>Bachelor of Computer Applications</h3>
+              <p class="sub">Manipal University Jaipur · In progress</p>
+              <p class="note">Software engineering, data mining, network security, operating systems, and AI.</p>
+            </div>
+            <div class="education">
+              <h3>BS in Data Science</h3>
+              <p class="sub">IIT Madras · Online program · Ongoing</p>
+              <p class="note">Probability, statistical modeling, and data visualization.</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Technical Skills</h2>
+            <div class="skills">
+              <p class="skill-row"><strong>Languages:</strong> C++, Python, TypeScript, JavaScript, Java, SQL</p>
+              <p class="skill-row"><strong>Frontend:</strong> React, React Native, Three.js, Leaflet, HTML, CSS</p>
+              <p class="skill-row"><strong>Backend &amp; data:</strong> FastAPI, PostgreSQL, Neo4j, Firebase, REST APIs</p>
+              <p class="skill-row"><strong>AI &amp; data science:</strong> LLM applications, agent workflows, RAG, statistical modeling</p>
+              <p class="skill-row"><strong>Tools:</strong> Git, GitHub, Vercel</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Recognition</h2>
+            <div class="entry">
+              <h3>Aspire Leaders Program</h3>
+              <p class="sub">Aspire Institute · 2025</p>
+            </div>
+            <div class="entry">
+              <h3>Amazon Student Bootcamp</h3>
+              <p class="sub">Shortlisted candidate · 2026</p>
+            </div>
+            <div class="entry">
+              <h3>PromptWars × Sphoorthy Engineering College</h3>
+              <p class="sub">Builder · AI Scam Shield · 2026</p>
+            </div>
+            <div class="entry">
+              <h3>GeeksforGeeks × NPCI DSA Challenge</h3>
+              <p class="sub">60-day challenge participant · 2026</p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Additional</h2>
+            <p class="note">Languages: English, Bengali</p>
+            <div class="pills"><span>LeetCode</span><span>GeeksforGeeks</span><span>HackerRank</span><span>Unstop</span></div>
+          </section>
+        </aside>
+      </main>
+    </article>
+    <button class="download" type="button" onclick="window.print()">Download / Print PDF</button>
+  </body>
+</html>

@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://titasgarai.github.io/my-portfolio/">Open the portfolio</a> ·
+  <a href="https://titasgarai.github.io/my-portfolio/resume.pdf">Download resume</a> ·
   <a href="https://github.com/titasgarai/my-portfolio#explore">Explore this project</a>
 </p>
 
