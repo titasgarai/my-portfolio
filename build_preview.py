@@ -20,6 +20,12 @@ for project in data.get("projects", []):
         continue
     raw = (root / image).read_bytes()
     project["image"] = "data:image/png;base64," + base64.b64encode(raw).decode()
+for cert in data.get("certifications", []):
+    image = cert.get("preview")
+    if not image:
+        continue
+    raw = (root / image).read_bytes()
+    cert["preview"] = "data:image/jpeg;base64," + base64.b64encode(raw).decode()
 favicon = (root / "favicon.svg").read_text()
 
 for name in ("instrument-serif-italic", "instrument-serif-regular"):

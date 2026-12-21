@@ -346,74 +346,121 @@
   ],
   "certifications": [
     {
-      "title": "Aspire Leaders Program",
-      "issuer": "Aspire Institute",
-      "year": "2025",
-      "details": "Completed 40 hours of structured leadership and career development coursework.",
-      "credential": null
-    },
-    {
-      "title": "IBM AI/ML Program",
-      "issuer": "IBM / Edunet Foundation",
-      "year": null,
-      "details": "Applied training in artificial intelligence and machine learning fundamentals.",
-      "credential": null
-    },
-    {
-      "title": "React Native App Development Bootcamp",
-      "issuer": null,
-      "year": null,
-      "details": "Hands-on cross-platform mobile application development.",
-      "credential": null
-    },
-    {
-      "title": "Postman API Fundamentals Student Expert",
-      "issuer": "Postman",
-      "year": null,
-      "details": "API testing, collections, and REST workflow fundamentals.",
-      "credential": null
-    },
-    {
-      "title": "Neo4j Certified Professional",
-      "issuer": "Neo4j",
-      "year": "Jun 2025",
-      "details": null,
-      "credential": "c2de5be3-06f7-4a3b-aa22-1bb690063c18"
+      "title": "SkillQuest — Generative AI Literacy",
+      "issuer": "SkillQuest by Simplilearn",
+      "year": "Nov 2026",
+      "details": "Certificate of completion.",
+      "credential": "54823462",
+      "preview": "assets/certificates/skillquest.jpg",
+      "link": null
     },
     {
       "title": "Microsoft Applied Skills: Accelerate AI-assisted development with GitHub Copilot",
       "issuer": "Microsoft",
       "year": "Nov 2026",
       "details": null,
-      "credential": "8ABB8640BEBEB4C"
+      "credential": "8ABB8640BEBEB4C",
+      "preview": null,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7528188164893458432/"
     },
     {
-      "title": "App Building with AppSheet",
-      "issuer": "Google Cloud Skills Boost",
-      "year": "Oct 2025",
-      "details": null,
-      "credential": null
-    },
-    {
-      "title": "Gen AI Academy — Gen AI Exchange Program (5 courses)",
-      "issuer": "Google Cloud, powered by Hack2skill",
-      "year": "May 2025",
-      "details": "Vertex AI, Gemini, Streamlit, Imagen and multimodal RAG.",
-      "credential": null
-    },
-    {
-      "title": "Generative AI and Prompt Engineering For Absolute Beginners",
-      "issuer": "Udemy",
-      "year": "Jul 2025",
-      "details": "Course completion certificate.",
-      "credential": null
+      "title": "AWS Student Builder Group — Cloud Sprint League",
+      "issuer": "AWS Student Builder Group",
+      "year": null,
+      "details": "Certificate of appreciation for the three-session AWS cloud sprint: live sessions, hands-on AWS services, project building and deployment.",
+      "credential": null,
+      "preview": "assets/certificates/aws.jpg",
+      "link": null
     },
     {
       "title": "Google Cloud Skills Boost — skill badges (7)",
       "issuer": "Google Cloud Skills Boost",
       "year": "Oct 2026",
       "details": "The Basics of Google Cloud Compute; Create Your First Gemini Enterprise Application; Implement Speech and Language Solutions with Pre-trained APIs; Develop AI-Powered Prototypes in Google AI Studio; Build a Website on Google Cloud; Store, Process, and Manage Data on Google Cloud – Console; Analyze Images with the Cloud Vision API.",
-      "credential": null
+      "credential": null,
+      "preview": null,
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7517306108479471617/"
+    },
+    {
+      "title": "AI Skills Passport",
+      "issuer": "EY and Microsoft",
+      "year": null,
+      "details": "General and employability sections completed, plus a sustainability, business and entrepreneurship, or technology section.",
+      "credential": null,
+      "preview": "assets/certificates/ey-microsoft.jpg",
+      "link": null
+    },
+    {
+      "title": "Gen AI Academy — Gen AI Exchange Program (5 courses)",
+      "issuer": "Google Cloud, powered by Hack2skill",
+      "year": "May 2025",
+      "details": "Vertex AI, Gemini, Streamlit, Imagen and multimodal RAG.",
+      "credential": null,
+      "preview": null,
+      "link": "https://www.linkedin.com/posts/titas-garai2004_genaiacademy-genaiexchange-googlecloud-activity-7333476334980997120-bDLt"
+    },
+    {
+      "title": "Neo4j Certified Professional",
+      "issuer": "Neo4j",
+      "year": "Jun 2025",
+      "details": null,
+      "credential": "c2de5be3-06f7-4a3b-aa22-1bb690063c18",
+      "preview": null,
+      "link": null
+    },
+    {
+      "title": "Aspire Leaders Program",
+      "issuer": "Aspire Institute",
+      "year": "Oct 2025",
+      "details": "Completed all modules of the 2025 programme: 40 hours of structured leadership and career development coursework.",
+      "credential": null,
+      "preview": "assets/certificates/aspire.jpg",
+      "link": null
+    },
+    {
+      "title": "App Building with AppSheet",
+      "issuer": "Google Cloud Skills Boost",
+      "year": "Oct 2025",
+      "details": null,
+      "credential": null,
+      "preview": null,
+      "link": null
+    },
+    {
+      "title": "Generative AI and Prompt Engineering For Absolute Beginners",
+      "issuer": "Udemy",
+      "year": "Jul 2025",
+      "details": "Course completion certificate.",
+      "credential": null,
+      "preview": null,
+      "link": "https://www.linkedin.com/posts/titas-garai2004_udemy-course-completion-certificate-activity-7354923800372633620-Gsu_"
+    },
+    {
+      "title": "IBM AI/ML Program",
+      "issuer": "IBM / Edunet Foundation",
+      "year": "2025",
+      "details": "Six-week artificial intelligence and machine learning internship with AICTE, implemented by Edunet Foundation.",
+      "credential": null,
+      "preview": null,
+      "link": "https://www.linkedin.com/posts/titas-garai2004_certificate-of-participation-ugcPost-7364159469598990336-a5cA/"
+    },
+    {
+      "title": "Postman API Fundamentals Student Expert",
+      "issuer": "Postman",
+      "year": null,
+      "details": "API testing, collections, and REST workflow fundamentals.",
+      "credential": null,
+      "preview": null,
+      "link": null
+    },
+    {
+      "title": "React Native App Development Bootcamp",
+      "issuer": null,
+      "year": null,
+      "details": "Hands-on cross-platform mobile application development.",
+      "credential": null,
+      "preview": null,
+      "link": null
     }
   ],
   "hackathonsAndAchievements": [
