@@ -20,13 +20,13 @@
 <details>
   <summary><strong>What can I explore?</strong></summary>
   <br>
-  Browse selected projects, filter them by area, open coursework details, and follow the education and experience timeline. Gentle motion and transitions add a little life while keeping the page calm and readable.
+  Browse selected projects, filter them by area, open coursework details, and follow the education and experience timeline. The page reveals sections as you scroll, the project grid animates between filters, and cards respond to the pointer, while everything stays readable and keyboard friendly.
 </details>
 
 <details>
   <summary><strong>What's inside the portfolio?</strong></summary>
   <br>
-  The page is built with HTML, CSS, and JavaScript. Profile and project content is loaded from <a href="./data/portfolio.json">the portfolio data file</a>; the layout adapts to mobile screens and respects reduced-motion preferences.
+  The page is built with plain HTML, CSS, and JavaScript, with no framework and no build step. Profile and project content is loaded from <a href="./data/portfolio.json">the portfolio data file</a>. Typography pairs a system sans with a self-hosted display serif (<code>assets/fonts/</code>). The layout adapts to mobile screens, and every animation is switched off under <code>prefers-reduced-motion</code>.
 </details>
 
 <details>
