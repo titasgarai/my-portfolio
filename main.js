@@ -279,7 +279,8 @@ function renderCertificates(certifications) {
     const preview = item.preview
       ? `<img src="${escapeHtml(item.preview)}" alt="Preview of the ${escapeHtml(item.title)} certificate" loading="lazy" width="900" height="600">`
       : `<div class="cert-card__plate" aria-hidden="true"><span>${escapeHtml(initials)}</span></div>`;
-    const meta = `<p class="cert-card__meta"><span>${escapeHtml(item.year || "CERTIFICATE")}</span>${item.credential ? `<span class="cert-card__id">ID ${escapeHtml(item.credential)}</span>` : ""}</p>`;
+    const yearLabel = item.year ? escapeHtml(item.year) + (item.dateNote ? ` <em class="cert-card__note">${escapeHtml(item.dateNote)}</em>` : "") : "CERTIFICATE";
+    const meta = `<p class="cert-card__meta"><span>${yearLabel}</span>${item.credential ? `<span class="cert-card__id">ID ${escapeHtml(item.credential)}</span>` : ""}</p>`;
     return `<article class="cert-card" data-reveal style="--reveal-delay:${Math.min(index, 6) * 55}ms">
       <div class="cert-card__preview">${preview}</div>
       <div class="cert-card__body">${meta}<h3>${escapeHtml(item.title)}</h3>${item.issuer ? `<p class="cert-card__issuer">${escapeHtml(item.issuer)}</p>` : ""}${item.details ? `<p class="cert-card__detail">${escapeHtml(item.details)}</p>` : ""}${link ? `<a class="cert-card__link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer" aria-label="Open the ${escapeHtml(item.title)} certificate (opens in a new tab)">VIEW CERTIFICATE <span aria-hidden="true">↗</span></a>` : ""}</div>

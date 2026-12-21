@@ -310,7 +310,19 @@
       "status": "Private project"
     }
   ],
-  "experience": [],
+  "experience": [
+    {
+      "role": "AI & Machine Learning Intern",
+      "organization": "Edunet Foundation",
+      "duration": "18 Jun – 30 Jul 2025",
+      "location": "AICTE B2 PROGRAM",
+      "summary": "Six-week artificial intelligence and machine learning internship in collaboration with AICTE, implemented by Edunet Foundation.",
+      "highlights": [
+        "Selected for the AICTE B2 Program internship in AI and ML; offer letter dated 27 June 2025.",
+        "Completed the six-week programme 18 June to 30 July 2025; certificate of participation issued 21 August 2025."
+      ]
+    }
+  ],
   "education": [
     {
       "degree": "Bachelor of Computer Applications (BCA)",
@@ -352,7 +364,8 @@
       "details": "Certificate of completion.",
       "credential": "54823462",
       "preview": "assets/certificates/skillquest.jpg",
-      "link": null
+      "link": null,
+      "dateNote": null
     },
     {
       "title": "Microsoft Applied Skills: Accelerate AI-assisted development with GitHub Copilot",
@@ -361,16 +374,18 @@
       "details": null,
       "credential": "8ABB8640BEBEB4C",
       "preview": null,
-      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7528188164893458432/"
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7528188164893458432/",
+      "dateNote": null
     },
     {
       "title": "AWS Student Builder Group — Cloud Sprint League",
       "issuer": "AWS Student Builder Group",
-      "year": null,
+      "year": "27 Oct 2026",
       "details": "Certificate of appreciation for the three-session AWS cloud sprint: live sessions, hands-on AWS services, project building and deployment.",
       "credential": null,
       "preview": "assets/certificates/aws.jpg",
-      "link": null
+      "link": null,
+      "dateNote": "file date"
     },
     {
       "title": "Google Cloud Skills Boost — skill badges (7)",
@@ -378,26 +393,29 @@
       "year": "Oct 2026",
       "details": "The Basics of Google Cloud Compute; Create Your First Gemini Enterprise Application; Implement Speech and Language Solutions with Pre-trained APIs; Develop AI-Powered Prototypes in Google AI Studio; Build a Website on Google Cloud; Store, Process, and Manage Data on Google Cloud – Console; Analyze Images with the Cloud Vision API.",
       "credential": null,
-      "preview": null,
-      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7517306108479471617/"
+      "preview": "assets/certificates/google-badges.jpg",
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7517306108479471617/",
+      "dateNote": null
     },
     {
       "title": "AI Skills Passport",
       "issuer": "EY and Microsoft",
-      "year": null,
+      "year": "6 Aug 2025",
       "details": "General and employability sections completed, plus a sustainability, business and entrepreneurship, or technology section.",
       "credential": null,
       "preview": "assets/certificates/ey-microsoft.jpg",
-      "link": null
+      "link": null,
+      "dateNote": "file date"
     },
     {
       "title": "Gen AI Academy — Gen AI Exchange Program (5 courses)",
       "issuer": "Google Cloud, powered by Hack2skill",
       "year": "May 2025",
       "details": "Vertex AI, Gemini, Streamlit, Imagen and multimodal RAG.",
-      "credential": null,
-      "preview": null,
-      "link": "https://www.linkedin.com/posts/titas-garai2004_genaiacademy-genaiexchange-googlecloud-activity-7333476334980997120-bDLt"
+      "credential": "2025H2S04GENAI-A00224",
+      "preview": "assets/certificates/genai-academy.jpg",
+      "link": "https://www.linkedin.com/posts/titas-garai2004_genaiacademy-genaiexchange-googlecloud-activity-7333476334980997120-bDLt",
+      "dateNote": null
     },
     {
       "title": "Neo4j Certified Professional",
@@ -406,7 +424,8 @@
       "details": null,
       "credential": "c2de5be3-06f7-4a3b-aa22-1bb690063c18",
       "preview": null,
-      "link": null
+      "link": null,
+      "dateNote": null
     },
     {
       "title": "Aspire Leaders Program",
@@ -415,7 +434,8 @@
       "details": "Completed all modules of the 2025 programme: 40 hours of structured leadership and career development coursework.",
       "credential": null,
       "preview": "assets/certificates/aspire.jpg",
-      "link": null
+      "link": null,
+      "dateNote": null
     },
     {
       "title": "App Building with AppSheet",
@@ -424,7 +444,8 @@
       "details": null,
       "credential": null,
       "preview": null,
-      "link": null
+      "link": null,
+      "dateNote": null
     },
     {
       "title": "Generative AI and Prompt Engineering For Absolute Beginners",
@@ -433,16 +454,18 @@
       "details": "Course completion certificate.",
       "credential": null,
       "preview": null,
-      "link": "https://www.linkedin.com/posts/titas-garai2004_udemy-course-completion-certificate-activity-7354923800372633620-Gsu_"
+      "link": "https://www.linkedin.com/posts/titas-garai2004_udemy-course-completion-certificate-activity-7354923800372633620-Gsu_",
+      "dateNote": null
     },
     {
       "title": "IBM AI/ML Program",
       "issuer": "IBM / Edunet Foundation",
       "year": "2025",
-      "details": "Six-week artificial intelligence and machine learning internship with AICTE, implemented by Edunet Foundation.",
+      "details": "Six-week AI and machine learning internship, 18 Jun – 30 Jul 2025, in collaboration with AICTE, implemented by Edunet Foundation.",
       "credential": null,
-      "preview": null,
-      "link": "https://www.linkedin.com/posts/titas-garai2004_certificate-of-participation-ugcPost-7364159469598990336-a5cA/"
+      "preview": "assets/certificates/edunet.jpg",
+      "link": "https://www.linkedin.com/posts/titas-garai2004_certificate-of-participation-ugcPost-7364159469598990336-a5cA/",
+      "dateNote": null
     },
     {
       "title": "Postman API Fundamentals Student Expert",
@@ -451,7 +474,8 @@
       "details": "API testing, collections, and REST workflow fundamentals.",
       "credential": null,
       "preview": null,
-      "link": null
+      "link": null,
+      "dateNote": null
     },
     {
       "title": "React Native App Development Bootcamp",
@@ -460,7 +484,8 @@
       "details": "Hands-on cross-platform mobile application development.",
       "credential": null,
       "preview": null,
-      "link": null
+      "link": null,
+      "dateNote": null
     }
   ],
   "hackathonsAndAchievements": [
