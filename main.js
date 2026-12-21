@@ -22,6 +22,7 @@ const socialLabels = {
   geeksforgeeks: "GeeksforGeeks",
   hackerrank: "HackerRank",
   unstop: "Unstop",
+  takeuforward: "takeUforward",
 };
 
 const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({

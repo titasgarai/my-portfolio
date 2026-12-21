@@ -21,10 +21,10 @@
     "socials": {
       "github": "https://github.com/titasgarai",
       "linkedin": "https://www.linkedin.com/in/titas-garai2004/",
-      "leetcode": null,
+      "leetcode": "https://leetcode.com/u/S7B95ApH2T/",
       "geeksforgeeks": "https://www.geeksforgeeks.org/profile/titasgarai",
-      "hackerrank": null,
-      "unstop": null
+      "unstop": "https://unstop.com/u/titasgar73130",
+      "takeuforward": "https://takeuforward.org/profile/titas_garai"
     }
   },
   "hero": {
@@ -367,20 +367,6 @@
       "credential": null
     },
     {
-      "title": "APJ-RAISE Research Assessment",
-      "issuer": "APJ-RAISE",
-      "year": "2026",
-      "details": "Research assessment.",
-      "credential": null
-    },
-    {
-      "title": "Microsoft PowerPoint Presentation Design",
-      "issuer": null,
-      "year": null,
-      "details": "Visual communication and presentation design.",
-      "credential": null
-    },
-    {
       "title": "Postman API Fundamentals Student Expert",
       "issuer": "Postman",
       "year": null,
@@ -406,6 +392,27 @@
       "issuer": "Google Cloud Skills Boost",
       "year": "Oct 2025",
       "details": null,
+      "credential": null
+    },
+    {
+      "title": "Gen AI Academy — Gen AI Exchange Program (5 courses)",
+      "issuer": "Google Cloud, powered by Hack2skill",
+      "year": "May 2025",
+      "details": "Vertex AI, Gemini, Streamlit, Imagen and multimodal RAG.",
+      "credential": null
+    },
+    {
+      "title": "Generative AI and Prompt Engineering For Absolute Beginners",
+      "issuer": "Udemy",
+      "year": "Jul 2025",
+      "details": "Course completion certificate.",
+      "credential": null
+    },
+    {
+      "title": "Google Cloud Skills Boost — skill badges (7)",
+      "issuer": "Google Cloud Skills Boost",
+      "year": "Oct 2026",
+      "details": "The Basics of Google Cloud Compute; Create Your First Gemini Enterprise Application; Implement Speech and Language Solutions with Pre-trained APIs; Develop AI-Powered Prototypes in Google AI Studio; Build a Website on Google Cloud; Store, Process, and Manage Data on Google Cloud – Console; Analyze Images with the Cloud Vision API.",
       "credential": null
     }
   ],
@@ -459,7 +466,7 @@
     "dailyPractice": [
       {
         "platform": "LeetCode",
-        "url": null
+        "url": "https://leetcode.com/u/S7B95ApH2T/"
       },
       {
         "platform": "GeeksforGeeks",
@@ -467,11 +474,11 @@
       },
       {
         "platform": "Unstop",
-        "url": null
+        "url": "https://unstop.com/u/titasgar73130"
       },
       {
         "platform": "takeUforward",
-        "url": null
+        "url": "https://takeuforward.org/profile/titas_garai"
       }
     ],
     "practiceProof": {
