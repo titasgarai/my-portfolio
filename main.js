@@ -684,18 +684,76 @@ function setupFilters(projects) {
 function setupCardSpotlight() {
   if (prefersReduced()) return;
   let frame = 0;
+  let pending = null;
   grid.addEventListener("pointermove", (event) => {
     if (!canHover()) return;
     const card = event.target.closest(".project-card");
     if (!card) return;
+    pending = { card, x: event.clientX, y: event.clientY };
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${event.clientX - bounds.left}px`);
-      card.style.setProperty("--my", `${event.clientY - bounds.top}px`);
+      if (!pending) return;
+      const { card: active, x, y } = pending;
+      const bounds = active.getBoundingClientRect();
+      const px = (x - bounds.left) / bounds.width - 0.5;
+      const py = (y - bounds.top) / bounds.height - 0.5;
+      const depth = window.innerWidth < 760 ? 1.6 : 3.4;
+      active.style.setProperty("--mx", `${x - bounds.left}px`);
+      active.style.setProperty("--my", `${y - bounds.top}px`);
+      active.style.setProperty("--tilt-x", `${(-py * depth).toFixed(2)}deg`);
+      active.style.setProperty("--tilt-y", `${(px * depth).toFixed(2)}deg`);
     });
   });
+  grid.addEventListener("pointerout", (event) => {
+    const card = event.target.closest(".project-card");
+    if (!card || card.contains(event.relatedTarget)) return;
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+  });
+}
+
+/* ---------- scene depth: the camera leans with the scroll ---------- */
+
+function setupSceneDepth() {
+  if (prefersReduced()) return;
+  const root = document.documentElement;
+  const sections = [...document.querySelectorAll(".section-pad")];
+  if (!sections.length) return;
+
+  let boxes = [];
+  let frame = 0;
+
+  const measure = () => {
+    boxes = sections.map((element) => {
+      const box = element.getBoundingClientRect();
+      return { element, top: box.top + window.scrollY, height: box.height };
+    });
+  };
+
+  const paint = () => {
+    frame = 0;
+    const centre = window.scrollY + window.innerHeight / 2;
+    const viewport = window.innerHeight;
+    boxes.forEach(({ element, top, height }) => {
+      const next = Math.max(-1.1, Math.min(1.1, ((top + height / 2) - centre) / viewport));
+      const previous = Number(element.style.getPropertyValue("--p") || 0);
+      if (Math.abs(next - previous) > 0.01) element.style.setProperty("--p", next.toFixed(3));
+    });
+  };
+
+  let idleTimer = 0;
+  window.addEventListener("scroll", () => {
+    root.classList.add("is-scrolling");
+    window.clearTimeout(idleTimer);
+    idleTimer = window.setTimeout(() => root.classList.remove("is-scrolling"), 180);
+    if (!frame) frame = requestAnimationFrame(paint);
+  }, { passive: true });
+
+  window.addEventListener("resize", () => { measure(); if (!frame) frame = requestAnimationFrame(paint); });
+  measure();
+  requestAnimationFrame(paint);
+  window.setTimeout(measure, 1200);
 }
 
 function setupPortraitTilt() {
@@ -866,6 +924,7 @@ function setupSpider() {
     spider.style.transform = `translate3d(${nextX.toFixed(1)}px, 0, 0)`;
     thread.style.height = `${Math.max(0, nextY).toFixed(1)}px`;
     body.style.top = `${Math.max(0, nextY).toFixed(1)}px`;
+    spider.style.setProperty("--drop", Math.max(0, nextY).toFixed(0));
   };
 
   const setMode = (mode) => {
@@ -1266,6 +1325,7 @@ async function init() {
   setupTicker();
   setupCursor();
   setupCardSpotlight();
+  setupSceneDepth();
   setupPortraitTilt();
   setupMagnetic();
   setupChipTips();
