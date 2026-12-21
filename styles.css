@@ -1029,3 +1029,8 @@ html[data-theme="dark"] .cert-chip { border-bottom-color: rgb(240 234 217 / 10%)
 html[data-theme="dark"] .cert-chip__year { color: #dda98a; }
 html[data-theme="dark"] .cert-chip__title { color: #f2ecdc; }
 html[data-theme="dark"] .cert-chip__meta { color: #9aa295; }
+
+.cert-chip__detail { margin: 6px 0 0; color: #6b756c; font-size: 10.5px; line-height: 1.6; }
+.cert-chip--group { grid-column: 1 / -1; border-bottom: 0; padding-top: 18px; }
+.cert-chip--group .cert-chip__title { font-size: 14px; }
+html[data-theme="dark"] .cert-chip__detail { color: #9aa295; }

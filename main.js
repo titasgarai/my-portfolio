@@ -298,7 +298,9 @@ function renderCertificates(certifications) {
     const title = link
       ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer" aria-label="Open the ${escapeHtml(item.title)} certificate (opens in a new tab)">${escapeHtml(item.title)}<span aria-hidden="true"> \u2197</span></a>`
       : escapeHtml(item.title);
-    return `<li class="cert-chip" data-reveal><span class="cert-chip__year">${year}</span><div class="cert-chip__body"><p class="cert-chip__title">${title}</p><p class="cert-chip__meta">${[item.issuer, item.credential ? "ID " + item.credential : null].filter(Boolean).map(escapeHtml).join(" \u00b7 ")}</p></div></li>`;
+    const metaBits = [item.issuer, item.count ? `${item.count} certificates` : null, item.credential ? "ID " + item.credential : null].filter(Boolean);
+    const detail = item.count && item.details ? `<p class="cert-chip__detail">${escapeHtml(item.details.replace(/^\d+ certificates: /, ""))}</p>` : "";
+    return `<li class="cert-chip${item.count ? " cert-chip--group" : ""}" data-reveal><span class="cert-chip__year">${year}</span><div class="cert-chip__body"><p class="cert-chip__title">${title}</p><p class="cert-chip__meta">${metaBits.map(escapeHtml).join(" \u00b7 ")}</p>${detail}</div></li>`;
   }).join("");
 }
 

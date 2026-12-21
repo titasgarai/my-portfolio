@@ -410,7 +410,7 @@
     {
       "title": "Certificate of Participation — Market-It",
       "issuer": "Unstop",
-      "year": "Dec 2025",
+      "year": "29 Dec 2025",
       "details": "Certificate of participation in Market-It.",
       "credential": "eaf792cb-32d8-4d83-af5b-d9f74f1eca56",
       "preview": null,
@@ -420,7 +420,7 @@
     {
       "title": "Certificate of Participation — TATA Crucible Campus Quiz 2025",
       "issuer": "Unstop",
-      "year": "Nov 2025",
+      "year": "28 Nov 2025",
       "details": "Certificate of participation in the TATA Crucible Campus Quiz 2025.",
       "credential": "815dbdf9-40a0-4a0f-b827-b52063b877d4",
       "preview": null,
@@ -516,6 +516,17 @@
       "preview": null,
       "link": null,
       "dateNote": null
+    },
+    {
+      "title": "Unstop quizzes and challenges",
+      "issuer": "Unstop",
+      "year": "2025 – 2026",
+      "details": "13 certificates: TechZen AI Challenge, DSA War, Copilot Clash, Building India Case Study Competition, Cyber Threat Horizon, Game On Night, Claude AI Quiz Challenge, IBM Db2Hack, Unstop Quizverse, BrainOff, Tata Imagination Challenge, Weekly Coding Challenge, Weekly Case Challenge.",
+      "credential": null,
+      "preview": null,
+      "link": null,
+      "dateNote": null,
+      "count": 13
     }
   ],
   "hackathonsAndAchievements": [
