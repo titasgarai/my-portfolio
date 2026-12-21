@@ -269,7 +269,7 @@ function renderRecognition(achievements, certifications) {
   document.querySelector("#certification-list").innerHTML = certifications.map((item, index) =>
     `<article class="recognition-item" data-reveal style="--reveal-delay:${index * 60}ms">
       <span class="recognition-year">${escapeHtml(item.year || "PROGRAM")}</span>
-      <div><h4>${escapeHtml(item.title)}</h4><p>${[item.issuer, item.details].filter(Boolean).map(escapeHtml).join(" · ")}</p></div>
+      <div><h4>${escapeHtml(item.title)}</h4><p>${[item.issuer, item.details].filter(Boolean).map(escapeHtml).join(" · ")}</p>${item.credential ? `<p class="recognition-credential">CREDENTIAL ${escapeHtml(item.credential)}</p>` : ""}</div>
     </article>`,
   ).join("");
 }
@@ -277,8 +277,27 @@ function renderRecognition(achievements, certifications) {
 function renderCompetitiveProgramming(data) {
   document.querySelector("#coding-languages").innerHTML = data.primaryLanguages
     .map((language) => `<span>${escapeHtml(language)}</span>`).join("");
-  document.querySelector("#coding-platforms").innerHTML = data.platforms
-    .map((platform) => `<span>${escapeHtml(platform)}</span>`).join("");
+  const practice = Array.isArray(data.dailyPractice) && data.dailyPractice.length
+    ? data.dailyPractice
+    : data.platforms.map((platform) => ({ platform, url: null }));
+  const host = document.querySelector("#coding-platforms");
+  if (host) {
+    host.innerHTML = practice.map((item) => {
+      const url = safeUrl(item.url);
+      const name = escapeHtml(item.platform);
+      return url
+        ? `<li><a href="${escapeHtml(url)}" target="_blank" rel="noreferrer" aria-label="${name} profile (opens in a new tab)">${name}<span class="practice__cue" aria-hidden="true">↗</span></a></li>`
+        : `<li><span>${name}</span></li>`;
+    }).join("");
+  }
+  const proofHost = document.querySelector("#practice-proof");
+  const proof = data.practiceProof;
+  if (proofHost) {
+    const purl = proof && safeUrl(proof.url);
+    proofHost.innerHTML = purl
+      ? `<a href="${escapeHtml(purl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(`${proof.headline}, ${proof.detail}, ${proof.period} (opens his ${proof.source} in a new tab)`)}"><strong>${escapeHtml(proof.headline)}</strong><em>${escapeHtml(proof.detail)}</em><em>${escapeHtml(proof.period)}</em><span class="practice__cue" aria-hidden="true">↗</span></a>`
+      : "";
+  }
   document.querySelector("#coding-milestones").innerHTML = data.milestones
     .map((milestone) => `<p><span aria-hidden="true">↗</span>${escapeHtml(milestone)}</p>`).join("");
 }

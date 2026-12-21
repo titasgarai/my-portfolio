@@ -22,7 +22,7 @@
       "github": "https://github.com/titasgarai",
       "linkedin": "https://www.linkedin.com/in/titas-garai2004/",
       "leetcode": null,
-      "geeksforgeeks": null,
+      "geeksforgeeks": "https://www.geeksforgeeks.org/profile/titasgarai",
       "hackerrank": null,
       "unstop": null
     }
@@ -349,37 +349,64 @@
       "title": "Aspire Leaders Program",
       "issuer": "Aspire Institute",
       "year": "2025",
-      "details": "Completed 40 hours of structured leadership and career development coursework."
+      "details": "Completed 40 hours of structured leadership and career development coursework.",
+      "credential": null
     },
     {
       "title": "IBM AI/ML Program",
       "issuer": "IBM / Edunet Foundation",
       "year": null,
-      "details": "Applied training in artificial intelligence and machine learning fundamentals."
+      "details": "Applied training in artificial intelligence and machine learning fundamentals.",
+      "credential": null
     },
     {
       "title": "React Native App Development Bootcamp",
       "issuer": null,
       "year": null,
-      "details": "Hands-on cross-platform mobile application development."
+      "details": "Hands-on cross-platform mobile application development.",
+      "credential": null
     },
     {
       "title": "APJ-RAISE Research Assessment",
       "issuer": "APJ-RAISE",
       "year": "2026",
-      "details": "Research assessment."
+      "details": "Research assessment.",
+      "credential": null
     },
     {
       "title": "Microsoft PowerPoint Presentation Design",
       "issuer": null,
       "year": null,
-      "details": "Visual communication and presentation design."
+      "details": "Visual communication and presentation design.",
+      "credential": null
     },
     {
       "title": "Postman API Fundamentals Student Expert",
       "issuer": "Postman",
       "year": null,
-      "details": "API testing, collections, and REST workflow fundamentals."
+      "details": "API testing, collections, and REST workflow fundamentals.",
+      "credential": null
+    },
+    {
+      "title": "Neo4j Certified Professional",
+      "issuer": "Neo4j",
+      "year": "Jun 2025",
+      "details": null,
+      "credential": "c2de5be3-06f7-4a3b-aa22-1bb690063c18"
+    },
+    {
+      "title": "Microsoft Applied Skills: Accelerate AI-assisted development with GitHub Copilot",
+      "issuer": "Microsoft",
+      "year": "Nov 2026",
+      "details": null,
+      "credential": "8ABB8640BEBEB4C"
+    },
+    {
+      "title": "App Building with AppSheet",
+      "issuer": "Google Cloud Skills Boost",
+      "year": "Oct 2025",
+      "details": null,
+      "credential": null
     }
   ],
   "hackathonsAndAchievements": [
@@ -428,7 +455,32 @@
     "milestones": [
       "Participated in the 60-day GeeksforGeeks × NPCI DSA challenge (#geekstreak60, March 2026).",
       "Regularly work through daily Problem of the Day challenges across algorithms and data structures."
-    ]
+    ],
+    "dailyPractice": [
+      {
+        "platform": "LeetCode",
+        "url": null
+      },
+      {
+        "platform": "GeeksforGeeks",
+        "url": "https://www.geeksforgeeks.org/profile/titasgarai"
+      },
+      {
+        "platform": "Unstop",
+        "url": null
+      },
+      {
+        "platform": "takeUforward",
+        "url": null
+      }
+    ],
+    "practiceProof": {
+      "headline": "21 consecutive days",
+      "detail": "geekstreak POTD · GeeksforGeeks × NPCI",
+      "period": "28 Nov – 18 Dec 2026",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539657797530169345/",
+      "source": "LinkedIn post"
+    }
   },
   "notes": {
     "skillsAside": "Still learning, still building."
