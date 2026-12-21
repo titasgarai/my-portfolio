@@ -16,11 +16,22 @@
     <link rel="preload" href="./assets/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./data/portfolio.json" as="fetch" crossorigin>
     <link rel="stylesheet" href="./styles.css">
-    <script>document.documentElement.className = "js";</script>
+    <script>
+      document.documentElement.className = "js";
+      try {
+        var savedTheme = localStorage.getItem("tg-theme");
+        if (savedTheme === "dark") document.documentElement.dataset.theme = "dark";
+      } catch (error) {}
+    </script>
     <script src="./main.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
+    <div class="curtain" id="curtain" aria-hidden="true">
+      <span class="curtain__mark">tg.</span>
+      <span class="curtain__line"></span>
+    </div>
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
     <div class="grain" aria-hidden="true"></div>
 
@@ -36,17 +47,23 @@
           <span class="brand__mark" aria-hidden="true">tg.</span>
           <span data-profile="name">Titas Garai</span>
         </a>
-        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="nav__toggle-bar"></span>
-          <span class="nav__toggle-bar"></span>
-        </button>
         <div class="nav__links" id="nav-links">
           <a href="#about" data-nav="about"><span class="nav__num" aria-hidden="true">01</span>ABOUT</a>
           <a href="#projects" data-nav="projects"><span class="nav__num" aria-hidden="true">02</span>PROJECTS</a>
           <a href="#skills" data-nav="skills"><span class="nav__num" aria-hidden="true">03</span>SKILLS</a>
           <a href="#journey" data-nav="journey"><span class="nav__num" aria-hidden="true">04</span>JOURNEY</a>
           <a class="nav__contact" href="#contact">LET'S CONNECT <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="nav__actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+            <span class="theme-toggle__sun" aria-hidden="true">☀</span>
+            <span class="theme-toggle__moon" aria-hidden="true">☾</span>
+          </button>
+          <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="nav__toggle-bar"></span>
+            <span class="nav__toggle-bar"></span>
+          </button>
         </div>
       </nav>
     </header>
@@ -129,16 +146,16 @@
 
       <section class="projects-section section-pad" id="projects" aria-labelledby="projects-title">
         <div class="shell">
-          <div class="section-kicker" data-reveal><span>02</span><span>SELECTED PROJECTS</span><i></i><span id="project-count">00 BUILDS</span></div>
+          <div class="section-kicker" data-reveal><span>02</span><span>SELECTED PROJECTS</span><i></i><span id="project-count"><span id="project-count-number" data-count="0" data-pad="2">00</span> BUILDS</span></div>
           <div class="section-heading">
             <div><p class="eyebrow">FROM IDEA TO SOMETHING REAL</p><h2 id="projects-title" data-reveal>Things I've <em>made.</em></h2></div>
             <p class="section-heading__note" data-reveal>A mix of full-stack products, AI experiments, maps, and systems I'm proud to have explored.</p>
           </div>
           <div class="filters" role="group" aria-label="Filter projects" data-reveal>
-            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">ALL <span>00</span></button>
-            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; AGENTS <span>00</span></button>
-            <button class="filter" type="button" data-filter="web" aria-pressed="false">WEB APPS <span>00</span></button>
-            <button class="filter" type="button" data-filter="data" aria-pressed="false">DATA &amp; MAPS <span>00</span></button>
+            <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">ALL <span class="filter__count" data-count="0" data-pad="2">00</span></button>
+            <button class="filter" type="button" data-filter="ai" aria-pressed="false">AI &amp; AGENTS <span class="filter__count" data-count="0" data-pad="2">00</span></button>
+            <button class="filter" type="button" data-filter="web" aria-pressed="false">WEB APPS <span class="filter__count" data-count="0" data-pad="2">00</span></button>
+            <button class="filter" type="button" data-filter="data" aria-pressed="false">DATA &amp; MAPS <span class="filter__count" data-count="0" data-pad="2">00</span></button>
           </div>
           <div class="project-grid" id="project-grid" aria-live="polite"></div>
           <p class="empty-state" id="empty-state" hidden>No projects in this category yet.</p>
@@ -166,11 +183,11 @@
           </div>
           <div class="journey-grid">
             <div class="journey-column">
-              <h3 class="column-title"><span class="column-title__icon">01</span>EDUCATION</h3>
+              <h3 class="column-title"><span class="column-title__icon" id="education-count" data-count="0" data-pad="2" aria-hidden="true">00</span>EDUCATION</h3>
               <div class="timeline" id="education-list"></div>
             </div>
             <div class="journey-column">
-              <h3 class="column-title"><span class="column-title__icon">02</span>EXPERIENCE</h3>
+              <h3 class="column-title"><span class="column-title__icon" id="experience-count" data-count="0" data-pad="2" aria-hidden="true">00</span>EXPERIENCE</h3>
               <div class="timeline" id="experience-list"></div>
             </div>
           </div>
@@ -240,6 +257,25 @@
     <noscript>
       <p class="noscript">Projects and the timeline are loaded from a data file, so this page needs JavaScript. You can still <a href="./resume.pdf">download the resume</a> or <a href="https://github.com/titasgarai">browse the GitHub profile</a>.</p>
     </noscript>
+    <dialog class="detail" id="detail" aria-labelledby="detail-title">
+      <div class="detail__inner" tabindex="-1">
+        <div class="detail__bar">
+          <p class="detail__kicker" id="detail-kicker"></p>
+          <button class="detail__close" type="button" aria-label="Close project details"><span aria-hidden="true">✕</span> CLOSE</button>
+        </div>
+        <div class="detail__body">
+          <h2 class="detail__title" id="detail-title"></h2>
+          <p class="detail__event" id="detail-event"></p>
+          <p class="detail__summary" id="detail-summary"></p>
+          <h3 class="detail__sub">WHAT I BUILT</h3>
+          <ul class="detail__highlights" id="detail-highlights"></ul>
+          <div class="detail__tags" id="detail-tags"></div>
+          <div class="detail__links" id="detail-links"></div>
+        </div>
+      </div>
+    </dialog>
+    <div class="chip-tip" id="chip-tip" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="site-error" id="site-error" role="alert" hidden>Portfolio data could not be loaded. Please try reloading the page.</div>
   </body>
 </html>

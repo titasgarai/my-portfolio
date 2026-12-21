@@ -4,6 +4,8 @@ const emptyState = document.querySelector("#empty-state");
 const filterButtons = [...document.querySelectorAll(".filter")];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const prefersReduced = () => reducedMotion.matches;
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const canHover = () => finePointer.matches;
 
 const skillLabels = {
   programmingLanguages: "Programming languages",
@@ -35,11 +37,98 @@ const safeUrl = (value) => {
   }
 };
 
+const padNumber = (value, pad = 2) => {
+  const text = String(value);
+  return text.length >= pad ? text : "0".repeat(pad - text.length) + text;
+};
+
 function projectCategory(project) {
   const category = project.category.toLowerCase();
   if (/\bai\b|agent|rag|retrieval/.test(category)) return "ai";
   if (/geo|data|map|3d/.test(category)) return "data";
   return "web";
+}
+
+/* ---------- numbers that count up ---------- */
+
+let countObserver = null;
+
+function observeCount(element) {
+  if (!("IntersectionObserver" in window)) {
+    element.textContent = padNumber(Number(element.dataset.count) || 0, Number(element.dataset.pad ?? 2));
+    return;
+  }
+  if (!countObserver) {
+    countObserver = new IntersectionObserver((entries, instance) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        instance.unobserve(entry.target);
+        animateCount(entry.target);
+      });
+    }, { threshold: 0.4 });
+  }
+  countObserver.observe(element);
+}
+
+function animateCount(element) {
+  const end = Number(element.dataset.count) || 0;
+  const pad = Number(element.dataset.pad ?? 2);
+  if (prefersReduced()) {
+    element.textContent = padNumber(end, pad);
+    return;
+  }
+  const started = performance.now();
+  const duration = 880;
+  const tick = (now) => {
+    const progress = Math.min(1, (now - started) / duration);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    element.textContent = padNumber(Math.round(end * eased), pad);
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function setCount(element, value, pad = 2) {
+  if (!element) return;
+  element.dataset.count = String(value);
+  element.dataset.pad = String(pad);
+  if (prefersReduced()) {
+    element.textContent = padNumber(value, pad);
+    return;
+  }
+  element.textContent = padNumber(0, pad);
+  observeCount(element);
+}
+
+/* ---------- rendering ---------- */
+
+let projectsById = new Map();
+let lastDetailTrigger = null;
+
+function projectCardMarkup(project, index, entering) {
+  const sourceUrl = safeUrl(project.githubUrl);
+  const liveUrl = safeUrl(project.liveUrl);
+  const links = [
+    sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} source code on GitHub (opens in a new tab)">SOURCE <span aria-hidden="true">↗</span></a>` : "",
+    liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} live site (opens in a new tab)">LIVE <span aria-hidden="true">↗</span></a>` : "",
+  ].filter(Boolean).join("");
+  const highlights = project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("");
+  const technologies = project.techStack.map((technology) =>
+    `<span class="project-tag">${escapeHtml(technology)}</span>`).join("");
+  const footer = (technologies || links)
+    ? `<div class="project-card__bottom">${technologies ? `<div class="project-tags">${technologies}</div>` : ""}${links ? `<div class="project-links">${links}</div>` : ""}</div>`
+    : "";
+  return `<article class="project-card" data-project-id="${escapeHtml(project.id)}" style="--card-index:${index}"${entering}>
+      <div class="project-card__top">
+        <span class="project-index">PROJECT ${padNumber(index + 1)}</span>
+        <span class="project-status">${escapeHtml(project.status)}</span>
+      </div>
+      <p class="project-event">${escapeHtml(project.event)}</p>
+      <h3><button class="project-open" type="button" data-open-project="${escapeHtml(project.id)}" aria-haspopup="dialog">${escapeHtml(project.title)}<span class="project-open__cue" aria-hidden="true">↗</span></button></h3>
+      <p class="project-summary">${escapeHtml(project.summary)}</p>
+      <ul class="project-highlights">${highlights}</ul>
+      ${footer}
+    </article>`;
 }
 
 function renderProjects(projects, selected = "all", options = {}) {
@@ -50,46 +139,24 @@ function renderProjects(projects, selected = "all", options = {}) {
     });
   }
 
+  projectsById = new Map(projects.map((project) => [project.id, project]));
+
   const visible = projects
     .filter((project) => selected === "all" || projectCategory(project) === selected)
     .sort((left, right) => Number(Boolean(right.featured)) - Number(Boolean(left.featured)));
 
-  grid.innerHTML = visible.map((project, index) => {
-    const sourceUrl = safeUrl(project.githubUrl);
-    const liveUrl = safeUrl(project.liveUrl);
-    const links = [
-      sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} source code on GitHub (opens in a new tab)">SOURCE <span aria-hidden="true">↗</span></a>` : "",
-      liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} live site (opens in a new tab)">LIVE <span aria-hidden="true">↗</span></a>` : "",
-    ].filter(Boolean).join("");
-    const highlights = project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("");
-    const technologies = project.techStack.map((technology) =>
-      `<span class="project-tag">${escapeHtml(technology)}</span>`).join("");
-    const footer = (technologies || links)
-      ? `<div class="project-card__bottom">${technologies ? `<div class="project-tags">${technologies}</div>` : ""}${links ? `<div class="project-links">${links}</div>` : ""}</div>`
-      : "";
-    const entering = options.flip ? "" : " data-reveal";
-    return `<article class="project-card" data-project-id="${escapeHtml(project.id)}" style="--card-index:${index}"${entering}>
-      <div class="project-card__top">
-        <span class="project-index">PROJECT ${String(index + 1).padStart(2, "0")}</span>
-        <span class="project-status">${escapeHtml(project.status)}</span>
-      </div>
-      <p class="project-event">${escapeHtml(project.event)}</p>
-      <h3>${escapeHtml(project.title)}</h3>
-      <p class="project-summary">${escapeHtml(project.summary)}</p>
-      <ul class="project-highlights">${highlights}</ul>
-      ${footer}
-    </article>`;
-  }).join("");
+  grid.innerHTML = visible.map((project, index) =>
+    projectCardMarkup(project, index, options.flip ? "" : " data-reveal")).join("");
 
   const rendered = [...grid.children];
   if (rendered.length > 1 && rendered.length % 2 === 1) rendered[rendered.length - 1].classList.add("is-wide");
 
   emptyState.hidden = visible.length > 0;
-  document.querySelector("#project-count").textContent = `${String(visible.length).padStart(2, "0")} BUILDS`;
-  document.querySelectorAll(".filter span").forEach((counter) => {
-    const filter = counter.parentElement.dataset.filter;
+  setCount(document.querySelector("#project-count-number"), visible.length);
+  document.querySelectorAll(".filter").forEach((button) => {
+    const filter = button.dataset.filter;
     const count = filter === "all" ? projects.length : projects.filter((project) => projectCategory(project) === filter).length;
-    counter.textContent = String(count).padStart(2, "0");
+    setCount(button.querySelector(".filter__count"), count);
   });
 
   if (options.flip) {
@@ -116,8 +183,9 @@ function renderProjects(projects, selected = "all", options = {}) {
 
 function renderHighlights(highlights) {
   document.querySelector("#hero-highlights").innerHTML = highlights.map((item, index) =>
-    `<div class="highlight"><span class="highlight__number">0${index + 1}</span><div><span class="highlight__label">${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div></div>`,
+    `<div class="highlight"><span class="highlight__number"><span data-count="${index + 1}" data-pad="2">0${index + 1}</span></span><div><span class="highlight__label">${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div></div>`,
   ).join("");
+  document.querySelectorAll("#hero-highlights [data-count]").forEach(observeCount);
 }
 
 function renderFocusAreas(areas) {
@@ -127,12 +195,17 @@ function renderFocusAreas(areas) {
 }
 
 function renderSkills(skills) {
-  document.querySelector("#skill-groups").innerHTML = Object.entries(skills).map(([key, values], index) =>
-    `<section class="skill-group" data-reveal style="--reveal-delay:${(index % 2) * 90}ms">
-      <h3><span>0${index + 1}</span>${escapeHtml(skillLabels[key] || key)}</h3>
-      <div class="skill-chips">${values.map((skill) => `<span>${escapeHtml(skill)}</span>`).join("")}</div>
-    </section>`,
-  ).join("");
+  let chipIndex = 0;
+  document.querySelector("#skill-groups").innerHTML = Object.entries(skills).map(([key, values], index) => {
+    const label = skillLabels[key] || key;
+    return `<section class="skill-group" data-reveal style="--reveal-delay:${(index % 2) * 90}ms">
+      <h3><span>0${index + 1}</span>${escapeHtml(label)}</h3>
+      <div class="skill-chips">${values.map((skill) => {
+        const delay = chipIndex++ * 26;
+        return `<span class="skill-chip" data-reveal data-group="${escapeHtml(label)}" style="--reveal-delay:${delay}ms" tabindex="0">${escapeHtml(skill)}</span>`;
+      }).join("")}</div>
+    </section>`;
+  }).join("");
 }
 
 function renderEducation(items) {
@@ -145,6 +218,7 @@ function renderEducation(items) {
       ${item.coursework.length ? `<details class="coursework"><summary>COURSEWORK <span aria-hidden="true">＋</span></summary><ul>${item.coursework.map((course) => `<li>${escapeHtml(course)}</li>`).join("")}</ul></details>` : ""}
     </article>`,
   ).join("");
+  setCount(document.querySelector("#education-count"), items.length);
 }
 
 function renderExperience(items) {
@@ -158,6 +232,7 @@ function renderExperience(items) {
       <ul class="timeline-highlights">${item.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("")}</ul>
     </article>`,
   ).join("");
+  setCount(document.querySelector("#experience-count"), items.length);
 }
 
 function renderRecognition(achievements, certifications) {
@@ -184,14 +259,18 @@ function renderCompetitiveProgramming(data) {
     .map((milestone) => `<p><span aria-hidden="true">↗</span>${escapeHtml(milestone)}</p>`).join("");
 }
 
-function renderSocials(socials, footer) {
+function renderSocials(profile) {
+  const socials = profile.socials || {};
   const links = Object.entries(socials).filter(([, value]) => safeUrl(value));
-  document.querySelector("#social-links").innerHTML = links.map(([key, value]) => {
+  const email = profile.contact && profile.contact.email;
+  const copyButton = email
+    ? `<button class="contact-copy" type="button" data-copy="${escapeHtml(email)}"><span>${escapeHtml(email)}</span><span class="contact-copy__cue" aria-hidden="true">COPY</span></button>`
+    : "";
+  document.querySelector("#social-links").innerHTML = copyButton + links.map(([key, value]) => {
     const url = safeUrl(value);
     const label = socialLabels[key] || key;
     return `<a href="${escapeHtml(url)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(label)} profile (opens in a new tab)"><span>${escapeHtml(label)}</span><span aria-hidden="true">↗</span></a>`;
   }).join("");
-  if (footer?.copyright) document.querySelector("#copyright").textContent = footer.copyright;
 }
 
 function bindPortfolio(data) {
@@ -225,10 +304,230 @@ function bindPortfolio(data) {
   renderExperience(data.experience);
   renderRecognition(data.hackathonsAndAchievements, data.certifications);
   renderCompetitiveProgramming(data.competitiveProgramming);
-  renderSocials(profile.socials, data.footer);
+  renderSocials(profile);
 }
 
-/* ---------- interaction ---------- */
+/* ---------- theme ---------- */
+
+function setupTheme() {
+  const root = document.documentElement;
+  const toggle = document.querySelector("#theme-toggle");
+  const meta = document.querySelector('meta[name="theme-color"]');
+
+  const read = () => {
+    try { return localStorage.getItem("tg-theme"); } catch { return null; }
+  };
+  const apply = (theme, persist) => {
+    root.dataset.theme = theme;
+    if (persist) {
+      try { localStorage.setItem("tg-theme", theme); } catch { /* private mode */ }
+    }
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#141510" : "#f4f0e6");
+    if (!toggle) return;
+    const dark = theme === "dark";
+    toggle.setAttribute("aria-pressed", String(dark));
+    toggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  };
+
+  apply(read() === "dark" ? "dark" : "light", false);
+  toggle?.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next, true);
+    showToast(next === "dark" ? "Dark mode on" : "Light mode on");
+  });
+}
+
+/* ---------- toast ---------- */
+
+let toastTimer = 0;
+
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+}
+
+function setupCopy() {
+  document.addEventListener("click", async (event) => {
+    const trigger = event.target.closest("[data-copy]");
+    if (!trigger) return;
+    const value = trigger.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(value);
+      showToast("Email copied to clipboard");
+      trigger.classList.add("is-copied");
+      window.setTimeout(() => trigger.classList.remove("is-copied"), 1400);
+    } catch {
+      showToast("Copy failed — the address is " + value);
+    }
+  });
+}
+
+/* ---------- intro curtain ---------- */
+
+function setupCurtain(onDone) {
+  const curtain = document.querySelector("#curtain");
+  const finish = () => {
+    document.documentElement.classList.remove("has-curtain");
+    if (typeof onDone === "function") onDone();
+  };
+  if (!curtain) { finish(); return; }
+
+  let seen = false;
+  try { seen = sessionStorage.getItem("tg-intro") === "1"; } catch { /* private mode */ }
+
+  if (seen || prefersReduced()) {
+    curtain.remove();
+    finish();
+    return;
+  }
+
+  document.documentElement.classList.add("has-curtain");
+  requestAnimationFrame(() => curtain.classList.add("is-in"));
+  window.setTimeout(() => curtain.classList.add("is-out"), 640);
+  window.setTimeout(() => {
+    curtain.remove();
+    finish();
+  }, 1360);
+  try { sessionStorage.setItem("tg-intro", "1"); } catch { /* private mode */ }
+}
+
+/* ---------- custom cursor ---------- */
+
+function setupCursor() {
+  const cursor = document.querySelector("#cursor");
+  if (!cursor) return;
+  if (prefersReduced() || !canHover()) {
+    cursor.remove();
+    return;
+  }
+  document.documentElement.classList.add("has-cursor");
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let x = targetX;
+  let y = targetY;
+  let frame = 0;
+  let visible = false;
+
+  const paint = () => {
+    x += (targetX - x) * 0.2;
+    y += (targetY - y) * 0.2;
+    cursor.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    const settled = Math.abs(targetX - x) < 0.15 && Math.abs(targetY - y) < 0.15;
+    frame = settled ? 0 : requestAnimationFrame(paint);
+  };
+  const queue = () => {
+    if (!frame) frame = requestAnimationFrame(paint);
+  };
+
+  window.addEventListener("pointermove", (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    if (!visible) {
+      visible = true;
+      cursor.classList.add("is-visible");
+      x = targetX;
+      y = targetY;
+    }
+    queue();
+  }, { passive: true });
+
+  document.addEventListener("pointerover", (event) => {
+    const interactive = event.target.closest("a, button, [data-cursor-grow], input, textarea, select, summary");
+    cursor.classList.toggle("is-grown", Boolean(interactive));
+  });
+
+  document.addEventListener("pointerleave", () => {
+    cursor.classList.remove("is-visible");
+    visible = false;
+  });
+}
+
+/* ---------- project detail panel ---------- */
+
+function setupDetail() {
+  const dialog = document.querySelector("#detail");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+
+  const title = dialog.querySelector("#detail-title");
+  const kicker = dialog.querySelector("#detail-kicker");
+  const event = dialog.querySelector("#detail-event");
+  const summary = dialog.querySelector("#detail-summary");
+  const highlights = dialog.querySelector("#detail-highlights");
+  const tags = dialog.querySelector("#detail-tags");
+  const links = dialog.querySelector("#detail-links");
+  const closeButton = dialog.querySelector(".detail__close");
+
+  const close = () => {
+    if (!dialog.open) return;
+    dialog.classList.add("is-closing");
+    window.setTimeout(() => {
+      dialog.classList.remove("is-closing");
+      dialog.close();
+      if (lastDetailTrigger && document.contains(lastDetailTrigger)) lastDetailTrigger.focus({ preventScroll: true });
+    }, 200);
+  };
+
+  const open = (project) => {
+    if (!project) return;
+    lastDetailTrigger = document.activeElement;
+    kicker.textContent = `${project.status} · ${project.category}`;
+    title.textContent = project.title;
+    event.textContent = project.event;
+    summary.textContent = project.summary;
+    highlights.innerHTML = project.highlights.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
+    tags.innerHTML = project.techStack.map((item) => `<span class="project-tag">${escapeHtml(item)}</span>`).join("");
+    const sourceUrl = safeUrl(project.githubUrl);
+    const liveUrl = safeUrl(project.liveUrl);
+    links.innerHTML = [
+      sourceUrl ? `<a class="button button--ghost" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">VIEW SOURCE <span aria-hidden="true">↗</span></a>` : "",
+      liveUrl ? `<a class="button button--ghost" href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer">OPEN LIVE SITE <span aria-hidden="true">↗</span></a>` : "",
+    ].filter(Boolean).join("");
+    if (!links.innerHTML) links.innerHTML = `<p class="detail__nolinks">No public links for this one yet.</p>`;
+    dialog.showModal();
+    dialog.querySelector(".detail__inner").focus({ preventScroll: true });
+  };
+
+  grid.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-project]");
+    const card = event.target.closest(".project-card");
+    if (!card) return;
+    if (event.target.closest("a")) return;
+    const id = trigger?.dataset.openProject || card.dataset.projectId;
+    open(projectsById.get(id));
+  });
+
+  closeButton.addEventListener("click", close);
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    close();
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter((element) => element.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+/* ---------- navigation ---------- */
 
 function setupNavigation() {
   const toggle = document.querySelector(".nav__toggle");
@@ -237,11 +536,13 @@ function setupNavigation() {
   const close = () => {
     toggle.setAttribute("aria-expanded", "false");
     links.classList.remove("is-open");
+    document.documentElement.classList.remove("menu-open");
   };
   toggle.addEventListener("click", () => {
     const isOpen = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!isOpen));
     links.classList.toggle("is-open", !isOpen);
+    document.documentElement.classList.toggle("menu-open", !isOpen);
   });
   links.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
   document.addEventListener("keydown", (event) => {
@@ -259,7 +560,10 @@ function setupNavigation() {
     if (window.innerWidth > 760) close();
   });
 
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  const onScroll = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+    header.classList.toggle("is-condensed", window.scrollY > window.innerHeight * 0.72);
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 }
@@ -298,6 +602,27 @@ function setupScrollProgress() {
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
 }
+
+function setupSmoothAnchors() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute("href");
+    if (!id || id === "#") return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    event.preventDefault();
+    const header = document.querySelector("#site-header");
+    const offset = (header?.offsetHeight || 0) + 12;
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: prefersReduced() ? "auto" : "smooth" });
+    history.replaceState(null, "", id);
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  });
+}
+
+/* ---------- reveal ---------- */
 
 function setupReveal(scope = document) {
   const targets = [...scope.querySelectorAll("[data-reveal]")];
@@ -348,9 +673,10 @@ function setupFilters(projects) {
 }
 
 function setupCardSpotlight() {
-  if (prefersReduced() || !window.matchMedia("(hover: hover)").matches) return;
+  if (prefersReduced()) return;
   let frame = 0;
   grid.addEventListener("pointermove", (event) => {
+    if (!canHover()) return;
     const card = event.target.closest(".project-card");
     if (!card) return;
     if (frame) return;
@@ -365,7 +691,7 @@ function setupCardSpotlight() {
 
 function setupPortraitTilt() {
   const portrait = document.querySelector("[data-tilt]");
-  if (!portrait || prefersReduced() || !window.matchMedia("(hover: hover)").matches) return;
+  if (!portrait || prefersReduced() || !canHover()) return;
   const frame = portrait.querySelector(".portrait-frame");
   let queued = false;
   let targetX = 0;
@@ -395,7 +721,7 @@ function setupPortraitTilt() {
 }
 
 function setupMagnetic() {
-  if (prefersReduced() || !window.matchMedia("(hover: hover)").matches) return;
+  if (prefersReduced() || !canHover()) return;
   document.querySelectorAll("[data-magnetic]").forEach((element) => {
     element.addEventListener("pointermove", (event) => {
       const bounds = element.getBoundingClientRect();
@@ -407,6 +733,54 @@ function setupMagnetic() {
       element.style.transform = "";
     });
   });
+}
+
+function setupChipTips() {
+  const tip = document.querySelector("#chip-tip");
+  if (!tip) return;
+  let hideTimer = 0;
+
+  const hide = () => tip.classList.remove("is-visible");
+
+  const show = (chip) => {
+    const label = chip.dataset.group;
+    if (!label) return;
+    tip.textContent = label;
+    tip.classList.add("is-visible");
+    const box = chip.getBoundingClientRect();
+    const width = tip.offsetWidth;
+    const height = tip.offsetHeight;
+    const pad = 10;
+    const centre = Math.min(Math.max(box.left + box.width / 2, pad + width / 2), window.innerWidth - pad - width / 2);
+    const top = Math.max(box.top - 9, height + pad + 6);
+    tip.style.left = `${Math.round(centre)}px`;
+    tip.style.top = `${Math.round(top)}px`;
+  };
+
+  document.addEventListener("pointerover", (event) => {
+    const chip = event.target.closest(".skill-chip");
+    if (chip && canHover()) show(chip);
+  });
+  document.addEventListener("pointerout", (event) => {
+    const chip = event.target.closest(".skill-chip");
+    if (chip && canHover() && !chip.contains(event.relatedTarget)) hide();
+  });
+  document.addEventListener("focusin", (event) => {
+    const chip = event.target.closest(".skill-chip");
+    if (chip) show(chip);
+  });
+  document.addEventListener("focusout", (event) => {
+    if (event.target.closest(".skill-chip")) hide();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    const chip = event.target.closest(".skill-chip");
+    if (!chip || canHover()) return;
+    show(chip);
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(hide, 1900);
+  });
+  window.addEventListener("scroll", hide, { passive: true });
+  window.addEventListener("resize", hide);
 }
 
 function setupTicker() {
@@ -446,18 +820,28 @@ async function loadPortfolio() {
   return response.json();
 }
 
+function revealHero() {
+  requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
+}
+
 async function init() {
+  setupTheme();
+  setupCopy();
   setupNavigation();
   setupActiveSection();
   setupScrollProgress();
+  setupSmoothAnchors();
   setupClock();
   setupTicker();
+  setupCursor();
   setupCardSpotlight();
   setupPortraitTilt();
   setupMagnetic();
+  setupChipTips();
+  setupDetail();
   setupTimelineProgress();
   setupReveal();
-  requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
+  setupCurtain(revealHero);
 
   try {
     const data = await loadPortfolio();
