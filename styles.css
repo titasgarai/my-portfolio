@@ -1011,3 +1011,21 @@ html[data-theme="dark"] .cert-card h3 { color: #f2ecdc; }
 html[data-theme="dark"] .cert-card__issuer { color: #c0c6b8; }
 html[data-theme="dark"] .cert-card__detail { color: #a9b0a1; }
 html[data-theme="dark"] .cert-card__link { color: #dda98a; border-color: rgb(221 169 138 / 38%); }
+
+/* ---------- compact certificates without a document ---------- */
+.cert-compact { margin-top: 46px; padding-top: 26px; border-top: 1px solid rgb(31 42 36 / 14%); }
+.cert-compact__title { margin: 0 0 6px; color: #71351f; font: 500 9.5px/1.4 var(--mono); letter-spacing: .18em; }
+.cert-compact__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; padding: 0; list-style: none; }
+.cert-chip { display: grid; grid-template-columns: 82px 1fr; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgb(31 42 36 / 10%); }
+.cert-chip__year { padding-top: 2px; color: #71351f; font: 500 9px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.cert-chip__title { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.4; }
+.cert-chip__title a { color: inherit; text-decoration: none; border-bottom: 1px solid rgb(113 53 31 / 30%); }
+.cert-chip__title a:hover, .cert-chip__title a:focus-visible { border-color: #71351f; }
+.cert-chip__meta { margin: 3px 0 0; color: #6b756c; font: 400 10px/1.5 var(--mono); letter-spacing: .04em; word-break: break-word; }
+@media (max-width: 720px) { .cert-compact__list { grid-template-columns: 1fr; gap: 0; } .cert-chip { grid-template-columns: 70px 1fr; } }
+html[data-theme="dark"] .cert-compact { border-top-color: rgb(240 234 217 / 14%); }
+html[data-theme="dark"] .cert-compact__title { color: #dda98a; }
+html[data-theme="dark"] .cert-chip { border-bottom-color: rgb(240 234 217 / 10%); }
+html[data-theme="dark"] .cert-chip__year { color: #dda98a; }
+html[data-theme="dark"] .cert-chip__title { color: #f2ecdc; }
+html[data-theme="dark"] .cert-chip__meta { color: #9aa295; }

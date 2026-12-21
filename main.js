@@ -272,19 +272,33 @@ function renderRecognition(achievements) {
 function renderCertificates(certifications) {
   const host = document.querySelector("#cert-grid");
   if (!host) return;
-  host.innerHTML = certifications.map((item, index) => {
+  const withPreview = certifications.filter((item) => item.preview);
+  const withoutPreview = certifications.filter((item) => !item.preview);
+  const initials = (value) => String(value || "")
+    .split(/[^A-Za-z0-9]+/).filter(Boolean).slice(0, 2).map((word) => word[0].toUpperCase()).join("");
+  host.innerHTML = withPreview.map((item, index) => {
     const link = safeUrl(item.link);
-    const initials = (item.issuer || item.title || "")
-      .split(/[^A-Za-z0-9]+/).filter(Boolean).slice(0, 2).map((word) => word[0].toUpperCase()).join("");
-    const preview = item.preview
-      ? `<img src="${escapeHtml(item.preview)}" alt="Preview of the ${escapeHtml(item.title)} certificate" loading="lazy" width="900" height="600">`
-      : `<div class="cert-card__plate" aria-hidden="true"><span>${escapeHtml(initials)}</span></div>`;
-    const yearLabel = item.year ? escapeHtml(item.year) + (item.dateNote ? ` <em class="cert-card__note">${escapeHtml(item.dateNote)}</em>` : "") : "CERTIFICATE";
+    const yearLabel = item.year
+      ? escapeHtml(item.year) + (item.dateNote ? ` <em class="cert-card__note">${escapeHtml(item.dateNote)}</em>` : "")
+      : "CERTIFICATE";
     const meta = `<p class="cert-card__meta"><span>${yearLabel}</span>${item.credential ? `<span class="cert-card__id">ID ${escapeHtml(item.credential)}</span>` : ""}</p>`;
     return `<article class="cert-card" data-reveal style="--reveal-delay:${Math.min(index, 6) * 55}ms">
-      <div class="cert-card__preview">${preview}</div>
-      <div class="cert-card__body">${meta}<h3>${escapeHtml(item.title)}</h3>${item.issuer ? `<p class="cert-card__issuer">${escapeHtml(item.issuer)}</p>` : ""}${item.details ? `<p class="cert-card__detail">${escapeHtml(item.details)}</p>` : ""}${link ? `<a class="cert-card__link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer" aria-label="Open the ${escapeHtml(item.title)} certificate (opens in a new tab)">VIEW CERTIFICATE <span aria-hidden="true">↗</span></a>` : ""}</div>
+      <div class="cert-card__preview"><img src="${escapeHtml(item.preview)}" alt="Preview of the ${escapeHtml(item.title)} certificate" loading="lazy" width="900" height="600"></div>
+      <div class="cert-card__body">${meta}<h3>${escapeHtml(item.title)}</h3>${item.issuer ? `<p class="cert-card__issuer">${escapeHtml(item.issuer)}</p>` : ""}${item.details ? `<p class="cert-card__detail">${escapeHtml(item.details)}</p>` : ""}${link ? `<a class="cert-card__link" href="${escapeHtml(link)}" target="_blank" rel="noreferrer" aria-label="Open the ${escapeHtml(item.title)} certificate (opens in a new tab)">VIEW CERTIFICATE <span aria-hidden="true">\u2197</span></a>` : ""}</div>
     </article>`;
+  }).join("");
+
+  const compact = document.querySelector("#cert-compact");
+  const list = document.querySelector("#cert-compact-list");
+  if (!compact || !list) return;
+  compact.hidden = withoutPreview.length === 0;
+  list.innerHTML = withoutPreview.map((item) => {
+    const link = safeUrl(item.link);
+    const year = item.year ? escapeHtml(item.year) : "CERTIFICATE";
+    const title = link
+      ? `<a href="${escapeHtml(link)}" target="_blank" rel="noreferrer" aria-label="Open the ${escapeHtml(item.title)} certificate (opens in a new tab)">${escapeHtml(item.title)}<span aria-hidden="true"> \u2197</span></a>`
+      : escapeHtml(item.title);
+    return `<li class="cert-chip" data-reveal><span class="cert-chip__year">${year}</span><div class="cert-chip__body"><p class="cert-chip__title">${title}</p><p class="cert-chip__meta">${[item.issuer, item.credential ? "ID " + item.credential : null].filter(Boolean).map(escapeHtml).join(" \u00b7 ")}</p></div></li>`;
   }).join("");
 }
 
