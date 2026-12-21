@@ -37,6 +37,14 @@ const safeUrl = (value) => {
   }
 };
 
+const projectImage = (value) => {
+  try {
+    return new URL(value, window.location.href).href;
+  } catch {
+    return null;
+  }
+};
+
 const padNumber = (value, pad = 2) => {
   const text = String(value);
   return text.length >= pad ? text : "0".repeat(pad - text.length) + text;
@@ -118,7 +126,9 @@ function projectCardMarkup(project, index, entering) {
   const footer = (technologies || links)
     ? `<div class="project-card__bottom">${technologies ? `<div class="project-tags">${technologies}</div>` : ""}${links ? `<div class="project-links">${links}</div>` : ""}</div>`
     : "";
+  const imageUrl = project.image ? projectImage(project.image) : null;
   return `<article class="project-card" data-project-id="${escapeHtml(project.id)}" style="--card-index:${index}"${entering}>
+      ${imageUrl ? `<img class="project-card__media" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" decoding="async" width="1280" height="720">` : ""}
       <div class="project-card__top">
         <span class="project-index">PROJECT ${padNumber(index + 1)}</span>
         <span class="project-status">${escapeHtml(project.status)}</span>

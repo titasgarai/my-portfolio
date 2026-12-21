@@ -12,6 +12,14 @@ html = (root / "index.html").read_text()
 css = (root / "styles.css").read_text()
 js = (root / "main.js").read_text()
 data = json.loads((root / "data" / "portfolio.json").read_text())
+
+# project screenshots become data URIs so the preview stays one file
+for project in data.get("projects", []):
+    image = project.get("image")
+    if not image:
+        continue
+    raw = (root / image).read_bytes()
+    project["image"] = "data:image/png;base64," + base64.b64encode(raw).decode()
 favicon = (root / "favicon.svg").read_text()
 
 for name in ("instrument-serif-italic", "instrument-serif-regular"):

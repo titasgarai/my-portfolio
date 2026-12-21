@@ -299,6 +299,8 @@ html.is-loaded .hero__line:nth-child(3) > span { animation-delay: .32s; }
 .project-card:hover::before { opacity: 1; }
 .project-card:hover::after { width: 100%; transform: scaleX(1); }
 .project-card:focus-within { border-color: var(--terracotta); }
+.project-card__media { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #e1dbcf; border-radius: 2px; margin-bottom: 16px; }
+html[data-theme="dark"] .project-card__media { border-color: #3a4132; }
 .project-card__top { position: relative; display: flex; justify-content: space-between; gap: 14px; }
 .project-index { color: var(--terracotta); font-size: 9px; }
 .project-status { max-width: 54%; padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--olive); background: rgb(229 233 220 / 55%); font-size: 8.5px; text-align: right; line-height: 1.4; }

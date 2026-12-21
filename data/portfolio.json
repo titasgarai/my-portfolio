@@ -107,6 +107,7 @@
   "projects": [
     {
       "id": "scam-shield",
+      "image": "assets/projects/scam-shield.png",
       "title": "AI Scam Shield",
       "featured": true,
       "category": "AI / Full-Stack Security",
@@ -130,13 +131,15 @@
     },
     {
       "id": "vayuguide",
+      "image": "assets/projects/vayuguide.png",
       "title": "VayuGuide",
       "featured": true,
       "category": "AI / Environmental Analytics",
       "event": "Personal project · Hackathon build",
       "summary": "An air-quality assistant that turns Indian city and station readings into clear, household-aware routines and recommendations.",
       "highlights": [
-        "Built an interactive map for exploring air quality across major Indian cities.",
+        "Pulls live CPCB station telemetry for Indian cities, falling back to Open-Meteo readings when a station feed is unavailable.",
+        "Compares two household personas side by side against the same reading.",
         "Added bounded fetch timeouts, a single AI-service retry, and continuous integration checks.",
         "Improved keyboard and screen-reader access with WAI-ARIA patterns."
       ],
@@ -144,7 +147,7 @@
         "TypeScript",
         "Next.js",
         "AI integration",
-        "Interactive maps",
+        "CPCB station telemetry",
         "WAI-ARIA"
       ],
       "githubUrl": "https://github.com/titasgarai/vayuguide",
@@ -153,6 +156,7 @@
     },
     {
       "id": "wb-river-atlas",
+      "image": "assets/projects/wb-river-atlas.png",
       "title": "West Bengal River Atlas",
       "featured": true,
       "category": "Geospatial / Data Visualization",
@@ -175,6 +179,7 @@
     },
     {
       "id": "once-upon-agentic-ai",
+      "image": "assets/projects/once-upon-agentic-ai.png",
       "title": "Once Upon Agentic AI",
       "featured": true,
       "category": "Agentic AI",
@@ -198,6 +203,7 @@
     },
     {
       "id": "eventpilot-ai",
+      "image": "assets/projects/eventpilot-ai.png",
       "title": "EventPilot AI",
       "featured": true,
       "category": "AI Web App",
@@ -215,7 +221,7 @@
         "AI integration"
       ],
       "githubUrl": "https://github.com/titasgarai/EventPilot-AI",
-      "liveUrl": null,
+      "liveUrl": "https://event-pilot-ai-pi.vercel.app",
       "status": "Published"
     },
     {
