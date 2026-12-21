@@ -310,18 +310,7 @@
       "status": "Private project"
     }
   ],
-  "experience": [
-    {
-      "role": "Summer Intern",
-      "organization": "Ghani Khan Choudhury Institute of Engineering and Technology (GKCIET)",
-      "duration": "1 month",
-      "location": "West Bengal, India",
-      "summary": "Completed a summer internship focused on programming fundamentals and hardware-software integration.",
-      "highlights": [
-        "Worked on practical programming assignments and hardware-software integration workflows."
-      ]
-    }
-  ],
+  "experience": [],
   "education": [
     {
       "degree": "Bachelor of Computer Applications (BCA)",

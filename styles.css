@@ -362,6 +362,8 @@ html[data-theme="dark"] .project-card__media { border-color: #3a4132; }
 /* ---------- journey ---------- */
 .journey-section { --section-bg: var(--white); }
 .journey-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; margin-top: 52px; }
+.journey-grid.is-single { grid-template-columns: minmax(0, 1fr); }
+.journey-grid.is-single .journey-column { max-width: 780px; }
 .column-title { display: flex; align-items: center; gap: 12px; margin: 0 0 26px; color: var(--ink); font-size: 9.5px; }
 .column-title__icon { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--terracotta); font: italic 400 13px/1 var(--display); letter-spacing: 0; }
 .timeline { position: relative; display: grid; gap: 4px; padding-left: 22px; }

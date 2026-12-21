@@ -237,7 +237,12 @@ function renderEducation(items) {
 }
 
 function renderExperience(items) {
-  document.querySelector("#experience-list").innerHTML = items.map((item, index) =>
+  const list = document.querySelector("#experience-list");
+  const column = list.closest(".journey-column");
+  const grid = list.closest(".journey-grid");
+  column.hidden = items.length === 0;
+  grid.classList.toggle("is-single", items.length === 0);
+  list.innerHTML = items.map((item, index) =>
     `<article class="timeline-item" data-reveal style="--reveal-delay:${index * 90}ms">
       <span class="timeline-dot" aria-hidden="true"></span>
       <p class="timeline-status">${escapeHtml(item.duration)} · ${escapeHtml(item.location)}</p>
