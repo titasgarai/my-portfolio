@@ -299,7 +299,7 @@ html.is-loaded .hero__line:nth-child(3) > span { animation-delay: .32s; }
 .project-card:hover::before { opacity: 1; }
 .project-card:hover::after { width: 100%; transform: scaleX(1); }
 .project-card:focus-within { border-color: var(--terracotta); }
-.project-card__media { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #e1dbcf; border-radius: 2px; margin-bottom: 16px; }
+.project-card__media { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #e1dbcf; border-radius: 2px; margin: 14px 0 16px; }
 html[data-theme="dark"] .project-card__media { border-color: #3a4132; }
 .project-card__top { position: relative; display: flex; justify-content: space-between; gap: 14px; }
 .project-index { color: var(--terracotta); font-size: 9px; }
@@ -330,16 +330,18 @@ html[data-theme="dark"] .project-card__media { border-color: #3a4132; }
     grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
     grid-template-areas:
       "top top"
+      "media media"
       "event event"
       "title summary"
       "highlights bottom";
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto auto auto auto auto;
     align-content: start;
     column-gap: 58px;
     min-height: 0;
     padding: 30px 34px 26px;
   }
   .project-card.is-wide .project-card__top { grid-area: top; }
+  .project-card.is-wide .project-card__media { grid-area: media; }
   .project-card.is-wide .project-event { grid-area: event; margin-top: 28px; }
   .project-card.is-wide h3 { grid-area: title; margin-top: 4px; font-size: 32px; }
   .project-card.is-wide .project-summary { grid-area: summary; align-self: start; max-width: 46ch; margin: 4px 0 0; padding-top: 6px; font-size: 15px; line-height: 1.75; }

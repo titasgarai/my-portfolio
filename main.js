@@ -128,11 +128,11 @@ function projectCardMarkup(project, index, entering) {
     : "";
   const imageUrl = project.image ? projectImage(project.image) : null;
   return `<article class="project-card" data-project-id="${escapeHtml(project.id)}" style="--card-index:${index}"${entering}>
-      ${imageUrl ? `<img class="project-card__media" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" decoding="async" width="1280" height="720">` : ""}
       <div class="project-card__top">
         <span class="project-index">PROJECT ${padNumber(index + 1)}</span>
         <span class="project-status">${escapeHtml(project.status)}</span>
       </div>
+      ${imageUrl ? `<img class="project-card__media" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" decoding="async" width="1264" height="720">` : ""}
       <p class="project-event">${escapeHtml(project.event)}</p>
       <h3><button class="project-open" type="button" data-open-project="${escapeHtml(project.id)}" aria-haspopup="dialog">${escapeHtml(project.title)}<span class="project-open__cue" aria-hidden="true">↗</span></button></h3>
       <p class="project-summary">${escapeHtml(project.summary)}</p>
