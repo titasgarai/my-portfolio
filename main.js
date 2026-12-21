@@ -60,14 +60,18 @@ function projectCategory(project) {
 /* ---------- numbers that count up ---------- */
 
 let countObserver = null;
+const revealObservers = [];
+let revealFallbackActive = false;
+let observerAlive = false;
 
 function observeCount(element) {
-  if (!("IntersectionObserver" in window)) {
+  if (revealFallbackActive || !("IntersectionObserver" in window)) {
     element.textContent = padNumber(Number(element.dataset.count) || 0, Number(element.dataset.pad ?? 2));
     return;
   }
   if (!countObserver) {
     countObserver = new IntersectionObserver((entries, instance) => {
+      observerAlive = true;
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         instance.unobserve(entry.target);
@@ -100,7 +104,7 @@ function setCount(element, value, pad = 2) {
   if (!element) return;
   element.dataset.count = String(value);
   element.dataset.pad = String(pad);
-  if (prefersReduced()) {
+  if (prefersReduced() || revealFallbackActive) {
     element.textContent = padNumber(value, pad);
     return;
   }
@@ -651,21 +655,52 @@ function setupSmoothAnchors() {
 function setupReveal(scope = document) {
   const targets = [...scope.querySelectorAll("[data-reveal]")];
   if (!targets.length) return;
-  if (!("IntersectionObserver" in window) || prefersReduced()) {
+  if (revealFallbackActive || !("IntersectionObserver" in window) || prefersReduced()) {
     targets.forEach((element) => element.classList.add("is-visible"));
     return;
   }
   const observer = new IntersectionObserver((entries, instance) => {
+    observerAlive = true;
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-visible");
       instance.unobserve(entry.target);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  revealObservers.push(observer);
   targets.forEach((element) => {
     if (element.classList.contains("is-visible")) return;
     observer.observe(element);
   });
+}
+
+/* Nothing may stay hidden waiting for an observer that never fires: a blocked
+   script, a browser without IntersectionObserver, or a tool that never scrolls
+   would otherwise show a blank grid and a "00" counter. */
+function applyRevealFallback() {
+  revealFallbackActive = true;
+  document.querySelectorAll("[data-reveal]:not(.is-visible)").forEach((element) => element.classList.add("is-visible"));
+  document.querySelectorAll("[data-count]").forEach((element) => {
+    element.textContent = padNumber(Number(element.dataset.count) || 0, Number(element.dataset.pad ?? 2));
+  });
+  document.querySelectorAll(".timeline").forEach((timeline) => timeline.style.setProperty("--timeline-progress", "1"));
+  while (revealObservers.length) revealObservers.pop().disconnect();
+  if (countObserver) {
+    countObserver.disconnect();
+    countObserver = null;
+  }
+}
+
+function armRevealSafetyNet() {
+  if (!("IntersectionObserver" in window)) {
+    applyRevealFallback();
+    return;
+  }
+  window.setTimeout(() => {
+    if (observerAlive) return;
+    applyRevealFallback();
+  }, 2500);
+  window.addEventListener("beforeprint", applyRevealFallback);
 }
 
 function setupClock() {
@@ -1348,6 +1383,7 @@ async function init() {
   setupTimelineProgress();
   setupReveal();
   setupCurtain(revealHero);
+  armRevealSafetyNet();
 
   try {
     const data = await loadPortfolio();
