@@ -136,7 +136,7 @@ function projectCardMarkup(project, index, entering) {
         <span class="project-index">PROJECT ${padNumber(index + 1)}</span>
         <span class="project-status">${escapeHtml(project.status)}</span>
       </div>
-      ${imageUrl ? `<img class="project-card__media" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" decoding="async" width="1264" height="720">` : ""}
+      ${imageUrl ? `<div class="project-card__frame"><img class="project-card__media" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(project.imageAlt || project.title)}" loading="lazy" decoding="async" width="1264" height="720"></div>` : ""}
       <p class="project-event">${escapeHtml(project.event)}</p>
       <h3><button class="project-open" type="button" data-open-project="${escapeHtml(project.id)}" aria-haspopup="dialog">${escapeHtml(project.title)}<span class="project-open__cue" aria-hidden="true">↗</span></button></h3>
       <p class="project-summary">${escapeHtml(project.summary)}</p>
@@ -361,7 +361,11 @@ function setupTheme() {
   apply(read() === "dark" ? "dark" : "light", false);
   toggle?.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    apply(next, true);
+    if (typeof document.startViewTransition === "function" && !prefersReduced()) {
+      document.startViewTransition(() => apply(next, true));
+    } else {
+      apply(next, true);
+    }
     showToast(next === "dark" ? "Dark mode on" : "Light mode on");
   });
 }
@@ -478,6 +482,8 @@ function setupCursor() {
 
 /* ---------- project detail panel ---------- */
 
+let openProjectById = null;
+
 function setupDetail() {
   const dialog = document.querySelector("#detail");
   if (!dialog || typeof dialog.showModal !== "function") return;
@@ -494,6 +500,7 @@ function setupDetail() {
   const close = () => {
     if (!dialog.open) return;
     dialog.classList.add("is-closing");
+    clearHash();
     window.setTimeout(() => {
       dialog.classList.remove("is-closing");
       dialog.close();
@@ -517,9 +524,28 @@ function setupDetail() {
       liveUrl ? `<a class="button button--ghost" href="${escapeHtml(liveUrl)}" data-live="true" target="_blank" rel="noreferrer">OPEN LIVE SITE <span aria-hidden="true">↗</span></a>` : "",
     ].filter(Boolean).join("");
     if (!links.innerHTML) links.innerHTML = `<p class="detail__nolinks">No public links for this one yet.</p>`;
+    dialog.dataset.projectId = project.id;
     dialog.showModal();
     dialog.querySelector(".detail__inner").focus({ preventScroll: true });
+    try { history.replaceState(null, "", `#project-${project.id}`); } catch { /* sandboxed */ }
   };
+
+  const clearHash = () => {
+    try { history.replaceState(null, "", `${location.pathname}${location.search}`); } catch { /* sandboxed */ }
+  };
+
+  const copyButton = dialog.querySelector("[data-copy-link]");
+  copyButton?.addEventListener("click", async () => {
+    const id = dialog.dataset.projectId;
+    if (!id) return;
+    const url = `${location.origin}${location.pathname}${location.search}#project-${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast("Link copied");
+    } catch {
+      showToast("Copy failed — the address bar has the link");
+    }
+  });
 
   grid.addEventListener("click", (event) => {
     const trigger = event.target.closest("[data-open-project]");
@@ -538,6 +564,8 @@ function setupDetail() {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) close();
   });
+  openProjectById = (id) => open(projectsById.get(id));
+
   dialog.addEventListener("keydown", (event) => {
     if (event.key !== "Tab") return;
     const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
@@ -1392,6 +1420,8 @@ async function init() {
       throw new Error("Portfolio data has an invalid shape");
     }
     bindPortfolio(data);
+    const linked = /^#project-([\w-]+)$/.exec(location.hash);
+    if (linked && openProjectById) openProjectById(decodeURIComponent(linked[1]));
     setupSpider();
     setupFilters(data.projects);
     setupReveal();
