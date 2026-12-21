@@ -724,3 +724,54 @@ html[data-theme="dark"] ::selection { color: #14180f; }
   html.js .timeline-item[data-reveal], html.js .timeline-item[data-reveal]:nth-child(even) { transform: none; opacity: 1; }
   .project-open__cue, .chip-tip { transition: none; }
 }
+
+/* ---------- spider on a thread ---------- */
+.spider { position: fixed; top: 0; left: 0; z-index: 22; width: 0; height: 0; color: var(--ink); pointer-events: none; transition: transform .8s cubic-bezier(.34, 1.42, .52, 1), opacity .4s var(--ease); will-change: transform; }
+.spider.is-hidden { opacity: 0; }
+.spider.is-travelling { transition-duration: .25s; transition-timing-function: cubic-bezier(.3, .7, .3, 1); }
+.spider.is-quick { transition-duration: .18s; transition-timing-function: cubic-bezier(.2, .9, .3, 1); }
+.spider.is-quick .spider__thread, .spider.is-quick .spider__body { transition-duration: .18s; transition-timing-function: cubic-bezier(.2, .9, .3, 1); }
+.spider.is-teasing .spider__body { animation: spider-tease .3s ease-in-out 3; }
+.spider.is-jiggling .spider__body { animation: spider-tease .22s ease-in-out 2; }
+html.is-paused .spider__body { animation-play-state: paused; }
+@keyframes spider-tease {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  30% { transform: translateX(-50%) rotate(-8deg); }
+  70% { transform: translateX(-50%) rotate(8deg); }
+}
+.spider.is-travelling .spider__thread, .spider.is-travelling .spider__body { transition-duration: .25s; transition-timing-function: cubic-bezier(.3, .7, .3, 1); }
+.spider__swing { position: absolute; top: 0; left: 0; transform-origin: 0 0; animation: spider-sway 7.6s ease-in-out infinite alternate; }
+html.is-paused .spider__swing { animation-play-state: paused; }
+@keyframes spider-sway { from { transform: rotate(-2.3deg); } to { transform: rotate(2.3deg); } }
+.spider__thread { position: absolute; top: 0; left: 0; display: block; width: 1px; height: 220px; background: linear-gradient(to bottom, rgb(31 42 36 / 0%), rgb(31 42 36 / 22%) 45%, rgb(31 42 36 / 34%)); transition: height .8s cubic-bezier(.34, 1.42, .52, 1); }
+.spider__body { position: absolute; top: 220px; left: 0; display: block; width: 30px; height: 32px; transform: translateX(-50%); opacity: .88; transition: top .8s cubic-bezier(.34, 1.42, .52, 1); }
+.spider__svg { display: block; width: 100%; height: 100%; overflow: visible; }
+html.menu-open .spider { opacity: 0; }
+html[data-theme="dark"] .spider { color: #efe8d6; }
+html[data-theme="dark"] .spider__thread { background: linear-gradient(to bottom, rgb(240 234 217 / 0%), rgb(240 234 217 / 20%) 45%, rgb(240 234 217 / 30%)); }
+@media (max-width: 760px) { .spider__body { width: 24px; height: 26px; } }
+
+/* ---------- the line in the margin beside the skills grid ---------- */
+.skills-aside { display: flex; gap: 14px; align-items: start; padding: 26px 0 0; border-top: 1px solid #c6cfbe; }
+.skills-aside__mark { flex: 0 0 auto; color: var(--terracotta); font-size: 13px; line-height: 1.7; }
+.skills-aside__text { max-width: 28ch; margin: 0; color: var(--muted); font: italic 400 19px/1.5 var(--display); letter-spacing: -.005em; }
+html[data-theme="dark"] .skills-aside { border-top-color: #3a4132; }
+@media (max-width: 760px) { .skills-aside { margin-top: 4px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spider { display: none; }
+}
+
+/* ---------- silk over a button ---------- */
+.is-webbed { position: relative; }
+.web { position: absolute; inset: -3px; z-index: 4; display: block; color: rgb(138 74 52 / 60%); pointer-events: none; transform-origin: 0 0; animation: web-in .36s var(--ease-out) both; }
+.web svg { display: block; width: 100%; height: 100%; }
+.web.is-clearing { animation: web-out .26s var(--ease) both; }
+@keyframes web-in { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes web-out { to { opacity: 0; transform: scale(1.1); } }
+html[data-theme="dark"] .web { color: rgb(217 144 106 / 70%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .web, .web.is-clearing { animation: none !important; }
+  .spider.is-teasing .spider__body, .spider.is-jiggling .spider__body { animation: none !important; }
+}

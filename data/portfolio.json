@@ -32,9 +32,18 @@
     "tagline": "I build full-stack products, AI agents, and interactive data experiences.",
     "subtagline": "I'm studying Computer Applications at Manipal University Jaipur and Data Science through IIT Madras, while learning by shipping real projects.",
     "highlights": [
-      { "label": "I'm focused on", "value": "Full-stack & agentic AI" },
-      { "label": "I work with", "value": "C++, Python, TypeScript" },
-      { "label": "Currently studying", "value": "BCA + IIT Madras BS" }
+      {
+        "label": "I'm focused on",
+        "value": "Full-stack & agentic AI"
+      },
+      {
+        "label": "I work with",
+        "value": "C++, Python, TypeScript"
+      },
+      {
+        "label": "Currently studying",
+        "value": "BCA + IIT Madras BS"
+      }
     ]
   },
   "about": {
@@ -45,7 +54,10 @@
       "Interactive geospatial and 3D visualizations with Three.js, Leaflet, and OpenStreetMap",
       "Competitive programming and algorithms with C++ and Python"
     ],
-    "languagesSpoken": ["English", "Bengali"]
+    "languagesSpoken": [
+      "English",
+      "Bengali"
+    ]
   },
   "skills": {
     "programmingLanguages": [
@@ -408,11 +420,22 @@
     }
   ],
   "competitiveProgramming": {
-    "primaryLanguages": ["C++ (GCC 13.2.0)", "Python 3"],
-    "platforms": ["LeetCode", "GeeksforGeeks", "HackerRank", "Unstop"],
+    "primaryLanguages": [
+      "C++ (GCC 13.2.0)",
+      "Python 3"
+    ],
+    "platforms": [
+      "LeetCode",
+      "GeeksforGeeks",
+      "HackerRank",
+      "Unstop"
+    ],
     "milestones": [
       "Participated in the 60-day GeeksforGeeks × NPCI DSA challenge (#geekstreak60, March 2026).",
       "Regularly work through daily Problem of the Day challenges across algorithms and data structures."
     ]
+  },
+  "notes": {
+    "skillsAside": "Still learning, still building."
   }
 }

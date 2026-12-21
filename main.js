@@ -110,7 +110,7 @@ function projectCardMarkup(project, index, entering) {
   const liveUrl = safeUrl(project.liveUrl);
   const links = [
     sourceUrl ? `<a href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} source code on GitHub (opens in a new tab)">SOURCE <span aria-hidden="true">↗</span></a>` : "",
-    liveUrl ? `<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} live site (opens in a new tab)">LIVE <span aria-hidden="true">↗</span></a>` : "",
+    liveUrl ? `<a href="${escapeHtml(liveUrl)}" data-live="true" target="_blank" rel="noreferrer" aria-label="${escapeHtml(project.title)} live site (opens in a new tab)">LIVE <span aria-hidden="true">↗</span></a>` : "",
   ].filter(Boolean).join("");
   const highlights = project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join("");
   const technologies = project.techStack.map((technology) =>
@@ -196,7 +196,7 @@ function renderFocusAreas(areas) {
 
 function renderSkills(skills) {
   let chipIndex = 0;
-  document.querySelector("#skill-groups").innerHTML = Object.entries(skills).map(([key, values], index) => {
+  const groups = Object.entries(skills).map(([key, values], index) => {
     const label = skillLabels[key] || key;
     return `<section class="skill-group" data-reveal style="--reveal-delay:${(index % 2) * 90}ms">
       <h3><span>0${index + 1}</span>${escapeHtml(label)}</h3>
@@ -206,6 +206,11 @@ function renderSkills(skills) {
       }).join("")}</div>
     </section>`;
   }).join("");
+  const aside = `<aside class="skills-aside" id="skills-aside" data-reveal>
+      <span class="skills-aside__mark" aria-hidden="true">✳</span>
+      <p class="skills-aside__text" id="skills-aside-text"></p>
+    </aside>`;
+  document.querySelector("#skill-groups").innerHTML = groups + aside;
 }
 
 function renderEducation(items) {
@@ -300,6 +305,10 @@ function bindPortfolio(data) {
   renderFocusAreas(about.focusAreas);
   renderProjects(data.projects);
   renderSkills(data.skills);
+  const asideText = document.querySelector("#skills-aside-text");
+  const asideNote = data.notes && data.notes.skillsAside;
+  if (asideText && asideNote) asideText.textContent = asideNote;
+  else document.querySelector("#skills-aside")?.remove();
   renderEducation(data.education);
   renderExperience(data.experience);
   renderRecognition(data.hackathonsAndAchievements, data.certifications);
@@ -486,7 +495,7 @@ function setupDetail() {
     const liveUrl = safeUrl(project.liveUrl);
     links.innerHTML = [
       sourceUrl ? `<a class="button button--ghost" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noreferrer">VIEW SOURCE <span aria-hidden="true">↗</span></a>` : "",
-      liveUrl ? `<a class="button button--ghost" href="${escapeHtml(liveUrl)}" target="_blank" rel="noreferrer">OPEN LIVE SITE <span aria-hidden="true">↗</span></a>` : "",
+      liveUrl ? `<a class="button button--ghost" href="${escapeHtml(liveUrl)}" data-live="true" target="_blank" rel="noreferrer">OPEN LIVE SITE <span aria-hidden="true">↗</span></a>` : "",
     ].filter(Boolean).join("");
     if (!links.innerHTML) links.innerHTML = `<p class="detail__nolinks">No public links for this one yet.</p>`;
     dialog.showModal();
@@ -813,6 +822,428 @@ function setupTimelineProgress() {
   window.addEventListener("resize", request);
 }
 
+
+/* ---------- spider on a thread ---------- */
+
+function setupSpider() {
+  const spider = document.querySelector("#spider");
+  if (!spider) return;
+  if (prefersReduced()) {
+    spider.remove();
+    return;
+  }
+
+  const thread = spider.querySelector(".spider__thread");
+  const body = spider.querySelector(".spider__body");
+  const root = document.documentElement;
+  spider.classList.add("is-hidden");
+
+  let x = window.innerWidth - 46;
+  let y = 220;
+  let settleTimer = 0;
+  let moveToken = 0;
+  let busy = false;
+  let teaseTarget = null;
+  let teaseTimer = 0;
+  let lastTease = 0;
+  let liveAttempts = 0;
+  let activeMs = 0;
+  let lastActivity = 0;
+  let webAt = 18000 + Math.random() * 8000;
+  let climbAt = 70000 + Math.random() * 40000;
+  let webCount = 0;
+  let ticker = 0;
+  const usedSections = new Set();
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+  const wait = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms));
+  const bodyWidth = () => body.offsetWidth || 30;
+  const bodyHeight = () => body.offsetHeight || 32;
+
+  const apply = (nextX, nextY) => {
+    x = nextX;
+    y = nextY;
+    spider.style.transform = `translate3d(${nextX.toFixed(1)}px, 0, 0)`;
+    thread.style.height = `${Math.max(0, nextY).toFixed(1)}px`;
+    body.style.top = `${Math.max(0, nextY).toFixed(1)}px`;
+  };
+
+  const setMode = (mode) => {
+    spider.classList.toggle("is-travelling", mode === "travel");
+    spider.classList.toggle("is-quick", mode === "quick");
+  };
+
+  /* ---------- keep off anything readable or clickable ---------- */
+
+  const avoidRects = () => {
+    const selector = "h1, h2, h3, h4, p, li, a, button, img, summary, .filter, .section-kicker, .eyebrow, .skills-aside, .top-note, .site-header, .highlight, .project-tag, .project-status";
+    const solid = new Set(["A", "BUTTON", "IMG", "SVG"]);
+    const rects = [];
+    document.querySelectorAll(selector).forEach((element) => {
+      if (element.closest(".spider")) return;
+      const box = element.getBoundingClientRect();
+      if (box.width < 2 || box.height < 2) return;
+      if (box.bottom < 6 || box.top > window.innerHeight - 6) return;
+      const style = getComputedStyle(element);
+      if (style.visibility === "hidden" || Number(style.opacity) < 0.05) return;
+
+      // clickable things block their whole box; text only blocks its own lines
+      if (solid.has(element.tagName) || element.matches(".filter, .project-tag, .project-status, .site-header, .top-note")) {
+        rects.push(box);
+        return;
+      }
+      let lines = [];
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        lines = [...range.getClientRects()].filter((line) => line.width > 2 && line.height > 2);
+      } catch (error) {
+        lines = [];
+      }
+      if (!lines.length) {
+        rects.push(box);
+        return;
+      }
+      lines.forEach((line) => rects.push(line));
+    });
+    return rects;
+  };
+
+  const findFreeSpot = (preferredX, preferredY, width, height, rects) => {
+    const pad = window.innerWidth < 420 ? 7 : 10;
+    const minY = 96;
+    const maxY = window.innerHeight - height - 24;
+    const minX = width / 2 + 10;
+    const maxX = window.innerWidth - width / 2 - 10;
+    if (maxY < minY || maxX < minX) return null;
+    const hits = (centreX, topY) => rects.some((box) =>
+      centreX + width / 2 + pad > box.left &&
+      centreX - width / 2 - pad < box.right &&
+      topY + height + pad > box.top &&
+      topY - pad < box.bottom);
+
+    const offsetsX = [0, -40, 40, -84, 84, -128, 128];
+    const offsetsY = [0, -36, 36, -76, 76, -120];
+    for (const offsetY of offsetsY) {
+      for (const offsetX of offsetsX) {
+        const centreX = clamp(preferredX + offsetX, minX, maxX);
+        const topY = clamp(preferredY + offsetY, minY, maxY);
+        if (!hits(centreX, topY)) return { x: centreX, y: topY };
+      }
+    }
+
+    let best = null;
+    let bestDistance = Infinity;
+    for (let topY = minY; topY <= maxY; topY += 16) {
+      for (let centreX = maxX; centreX >= minX; centreX -= 16) {
+        if (hits(centreX, topY)) continue;
+        const distance = Math.hypot(centreX - preferredX, topY - preferredY);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = { x: centreX, y: topY };
+        }
+      }
+    }
+    return best;
+  };
+
+  /* ---------- where it likes to hang ---------- */
+
+  const scenes = () => [
+    { el: document.querySelector("#home"), offset: (box) => Math.min(230, box.height * 0.26) },
+    { el: document.querySelector("#projects"), offset: () => 46 },
+    { el: document.querySelector(".project-grid"), offset: () => 104 },
+    { el: document.querySelector("#skills"), offset: () => 46 },
+    { el: document.querySelector("#skills-aside"), offset: () => -54, x: (box) => box.right + 30 },
+    { el: document.querySelector("#contact"), offset: () => 58 },
+  ].filter((scene) => scene.el);
+
+  const chooseScene = () => {
+    // when the margin note is comfortably on screen, hang beside it
+    const aside = document.querySelector("#skills-aside");
+    if (aside) {
+      const box = aside.getBoundingClientRect();
+      if (box.top > 130 && box.bottom < window.innerHeight - 70) {
+        return { scene: { el: aside, offset: () => -54, x: (b) => b.right + 30 }, box };
+      }
+    }
+    const focus = window.innerHeight * 0.42;
+    let best = null;
+    let bestDistance = Infinity;
+    scenes().forEach((scene) => {
+      const box = scene.el.getBoundingClientRect();
+      const centre = clamp(box.top + box.height / 2, 0, window.innerHeight);
+      const distance = Math.abs(centre - focus);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = { scene, box };
+      }
+    });
+    return best;
+  };
+
+  /* ---------- movement ---------- */
+
+  const moveTo = async (spot) => {
+    const token = ++moveToken;
+    const far = Math.abs(spot.x - x) > 48 || Math.abs(spot.y - y) > 48;
+    if (!far) {
+      setMode("drop");
+      apply(spot.x, spot.y);
+      return;
+    }
+    setMode("travel");
+    apply(x, 104);
+    await wait(250);
+    if (token !== moveToken) return;
+    apply(spot.x, 104);
+    await wait(300);
+    if (token !== moveToken) return;
+    setMode("drop");
+    apply(spot.x, spot.y);
+  };
+
+  const settle = () => {
+    if (document.hidden) return;
+    const pick = chooseScene();
+    if (!pick) return;
+    const width = bodyWidth();
+    const height = bodyHeight();
+    const preferredX = pick.scene.x ? pick.scene.x(pick.box) : window.innerWidth - 46;
+    const preferredY = pick.box.top + pick.scene.offset(pick.box);
+    const spot = findFreeSpot(preferredX, preferredY, width, height, avoidRects());
+    if (!spot) {
+      spider.classList.add("is-hidden");
+      return;
+    }
+    spider.classList.remove("is-hidden");
+    if (Math.abs(spot.x - x) < 6 && Math.abs(spot.y - y) < 6) return;
+    moveTo(spot);
+  };
+
+  const schedule = (delay) => {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(settle, delay);
+  };
+
+  /* ---------- teasing, darting, webbing, climbing ---------- */
+
+  const TEASE_SELECTOR = "a, button, .filter, .project-open, summary";
+  const WEB_TARGETS = ".button--primary, .project-links a, .contact-links a, .filter, .project-open";
+
+  const sectionOf = (element) => {
+    const section = element.closest("section[id], footer");
+    return section ? (section.id || "footer") : "misc";
+  };
+
+  const aboveSpot = (element, gap) => {
+    const box = element.getBoundingClientRect();
+    const width = bodyWidth();
+    const height = bodyHeight();
+    return {
+      x: clamp(box.left + box.width / 2, width / 2 + 10, window.innerWidth - width / 2 - 10),
+      y: clamp(box.top - height - gap, 96, window.innerHeight - height - 20),
+    };
+  };
+
+  const dartAway = (element) => {
+    const box = element.getBoundingClientRect();
+    const width = bodyWidth();
+    const height = bodyHeight();
+    const away = x < box.left + box.width / 2 ? -1 : 1;
+    setMode("quick");
+    apply(
+      clamp(x + away * (74 + Math.random() * 52), width / 2 + 10, window.innerWidth - width / 2 - 10),
+      clamp(y - (58 + Math.random() * 70), 96, window.innerHeight - height - 20),
+    );
+    const live = element.closest("[data-live]") || element.matches("[data-live]");
+    if (live && liveAttempts < 2) {
+      liveAttempts += 1;
+      window.setTimeout(() => { if (!document.hidden) tease(element); }, 1500);
+    } else {
+      window.setTimeout(() => { if (!document.hidden) { setMode("drop"); settle(); } }, 700);
+    }
+  };
+
+  const stopTease = () => {
+    window.clearTimeout(teaseTimer);
+    spider.classList.remove("is-teasing");
+    busy = false;
+  };
+
+  const tease = (element) => {
+    if (busy || document.hidden || !canHover()) return;
+    const now = performance.now();
+    if (now - lastTease < 3400) return;
+    if (element === teaseTarget && now - lastTease < 9000) return;
+    lastTease = now;
+    teaseTarget = element;
+    busy = true;
+    liveAttempts = element.matches("[data-live]") ? liveAttempts : 0;
+    const spot = aboveSpot(element, 6);
+    setMode("quick");
+    apply(spot.x, spot.y);
+    spider.classList.add("is-teasing");
+    window.clearTimeout(teaseTimer);
+    teaseTimer = window.setTimeout(() => {
+      spider.classList.remove("is-teasing");
+      busy = false;
+      dartAway(element);
+    }, 700 + Math.random() * 520);
+  };
+
+  const clearWeb = (element) => {
+    const web = element.querySelector(".web");
+    if (!web) return;
+    web.classList.add("is-clearing");
+    window.setTimeout(() => {
+      web.remove();
+      element.classList.remove("is-webbed");
+    }, 260);
+  };
+
+  const webButton = (element) => {
+    if (element.querySelector(".web")) return;
+    element.classList.add("is-webbed");
+    const web = document.createElement("span");
+    web.className = "web";
+    web.setAttribute("aria-hidden", "true");
+    web.innerHTML = `<svg viewBox="0 0 120 60" preserveAspectRatio="none" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
+        <path d="M2 2 L118 58 M118 2 L2 58 M60 1 V59 M1 30 H119"/>
+        <path d="M60 30 m-42 0 a42 21 0 1 0 84 0 a42 21 0 1 0 -84 0"/>
+        <path d="M60 30 m-26 0 a26 13 0 1 0 52 0 a26 13 0 1 0 -52 0"/>
+        <path d="M60 30 m-12 0 a12 6 0 1 0 24 0 a12 6 0 1 0 -24 0"/>
+      </g>
+    </svg>`;
+    element.appendChild(web);
+    element.addEventListener("click", () => clearWeb(element), { capture: true });
+    element.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") clearWeb(element);
+    });
+  };
+
+  const fireWeb = () => {
+    if (document.hidden || webCount >= 2) return false;
+    const candidates = [...document.querySelectorAll(WEB_TARGETS)].filter((element) => {
+      const box = element.getBoundingClientRect();
+      if (box.width < 44 || box.height < 20) return false;
+      if (box.top < 88 || box.bottom > window.innerHeight - 16) return false;
+      if (element.closest(".detail")) return false;
+      if (element.querySelector(".web")) return false;
+      return !usedSections.has(sectionOf(element));
+    });
+    if (!candidates.length) return false;
+    const target = candidates[Math.floor(Math.random() * candidates.length)];
+    usedSections.add(sectionOf(target));
+    webCount += 1;
+    const token = ++moveToken;
+    busy = true;
+    const spot = aboveSpot(target, 4);
+    setMode("quick");
+    apply(spot.x, spot.y);
+    window.setTimeout(() => {
+      if (token !== moveToken) return;
+      webButton(target);
+      window.setTimeout(() => {
+        if (token !== moveToken) return;
+        busy = false;
+        setMode("drop");
+        settle();
+      }, 900);
+    }, 220);
+    return true;
+  };
+
+  const climb = () => {
+    if (busy || document.hidden) return;
+    busy = true;
+    moveToken += 1;
+    setMode("travel");
+    apply(x, -70);
+    window.setTimeout(() => {
+      window.setTimeout(() => {
+        busy = false;
+        setMode("drop");
+        settle();
+      }, 1700 + Math.random() * 1500);
+    }, 620);
+  };
+
+  /* ---------- schedule the mischief ---------- */
+
+  const markActivity = () => { lastActivity = performance.now(); };
+  ["pointermove", "pointerdown", "scroll", "keydown", "touchstart"].forEach((type) => {
+    window.addEventListener(type, markActivity, { passive: true });
+  });
+
+  const startTicker = () => {
+    window.clearInterval(ticker);
+    ticker = window.setInterval(() => {
+      if (document.hidden) return;
+      if (performance.now() - lastActivity < 2500) activeMs += 1000;
+      if (activeMs >= webAt) {
+        webAt = activeMs + 20000 + Math.random() * 10000;
+        fireWeb();
+      }
+      if (activeMs >= climbAt) {
+        climbAt = activeMs + 80000 + Math.random() * 40000;
+        climb();
+      }
+    }, 1000);
+  };
+
+  /* ---------- input ---------- */
+
+  document.addEventListener("pointerover", (event) => {
+    if (!canHover() || document.hidden) return;
+    const element = event.target.closest(TEASE_SELECTOR);
+    if (!element || element.closest(".detail__bar")) return;
+    if (element.closest("#spider")) return;
+    tease(element);
+  }, { passive: true });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (canHover() && teaseTarget && busy && event.target.closest(TEASE_SELECTOR)) {
+      stopTease();
+      dartAway(teaseTarget);
+      return;
+    }
+    if (!canHover()) {
+      spider.classList.add("is-jiggling");
+      window.setTimeout(() => spider.classList.remove("is-jiggling"), 420);
+    }
+  }, { passive: true });
+
+  let resettleTimer = 0;
+  const scheduleWithFollowUp = () => {
+    schedule(150);
+    window.clearTimeout(resettleTimer);
+    resettleTimer = window.setTimeout(() => { if (!document.hidden && !busy) settle(); }, 1500);
+  };
+
+  window.addEventListener("scroll", () => {
+    if (document.hidden) return;
+    if (busy) {
+      stopTease();
+      moveToken += 1;
+    }
+    scheduleWithFollowUp();
+  }, { passive: true });
+  window.addEventListener("resize", () => schedule(220));
+  document.addEventListener("visibilitychange", () => {
+    root.classList.toggle("is-paused", document.hidden);
+    if (!document.hidden) schedule(60);
+  });
+
+  apply(x, Math.min(y, window.innerHeight * 0.4));
+  scheduleWithFollowUp();
+  startTicker();
+
+  if (window.location.hash === "#spider-debug") {
+    window.__spider = { settle, tease, fireWeb, climb, clearWeb, get state() { return { x, y, busy, webCount }; } };
+  }
+}
 async function loadPortfolio() {
   if (window.__PORTFOLIO__) return window.__PORTFOLIO__;
   const response = await fetch(profilePath);
@@ -850,6 +1281,7 @@ async function init() {
       throw new Error("Portfolio data has an invalid shape");
     }
     bindPortfolio(data);
+    setupSpider();
     setupFilters(data.projects);
     setupReveal();
     setupTimelineProgress();
